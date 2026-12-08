@@ -16,6 +16,9 @@ import { Hud } from './ui/hud.js';
 import { Menus } from './ui/menus.js';
 import { SettingsMenu } from './ui/settingsMenu.js';
 import { AudioManager } from './audio/audioManager.js';
+import { themes as THEME_MANIFEST, applyTheme } from '../themes.js';
+import { createThemeSync } from './color/themeSync.js';
+import { buildScenePalette } from './color/scenePalette.js';
 
 const params = new URLSearchParams(location.search);
 const BODIES = Object.keys(BODY_TYPES);
@@ -37,6 +40,18 @@ class Game {
     this.renderer = new Renderer(canvas, this.tuning);
     this.hud = new Hud(DRIVERS, DRIVER_RULES, this.tuning);
     this.menus = new Menus();
+    this.themeChips = new Map();
+    this.themeSync = createThemeSync({
+      gameId: 'squirrely',
+      themes: THEME_MANIFEST,
+      onApply: (themeId) => {
+        applyTheme(themeId);
+        const palette = buildScenePalette(themeId);
+        this.renderer.setPalette(palette);
+        this._syncThemePicker(themeId);
+      },
+    });
+    this._bindThemeControls();
     this.settingsBack = () => this.showTitle();
     this.settingsMenu = new SettingsMenu(this.settings, {
       onClose: () => {
@@ -78,13 +93,70 @@ class Game {
         this.togglePause();
     });
     if (this.applySettings()) this.showTitle();
-    window.__game = { game: this, audio: this.audio };
+    window.__game = { game: this, audio: this.audio, themeSync: this.themeSync };
+  }
+
+  _bindThemeControls() {
+    const themeBtn = document.getElementById('btn-theme-drawer');
+    const themeDrawer = document.getElementById('theme-drawer');
+    const audioDrawer = document.getElementById('audio-drawer');
+    const audioBtn = document.getElementById('btn-audio-drawer');
+    const grid = document.getElementById('theme-grid');
+
+    if (grid) {
+      grid.innerHTML = '';
+      for (const t of THEME_MANIFEST) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'theme-chip';
+        chip.dataset.themeId = t.id;
+        chip.setAttribute('aria-pressed', String(this.themeSync.getTheme() === t.id));
+        const dots = document.createElement('span');
+        dots.className = 'theme-dots';
+        for (const key of ['canvas', 'brand', 'accent']) {
+          const dot = document.createElement('span');
+          dot.className = 'theme-dot';
+          dot.style.background = t.swatches[key];
+          dots.appendChild(dot);
+        }
+        const label = document.createElement('span');
+        label.textContent = t.label;
+        chip.append(dots, label);
+        chip.addEventListener('click', () => {
+          chip.blur();
+          this.themeSync.select(t.id);
+        });
+        grid.appendChild(chip);
+        this.themeChips.set(t.id, chip);
+      }
+    }
+
+    if (themeBtn && themeDrawer) {
+      themeBtn.addEventListener('click', () => {
+        themeBtn.blur();
+        const isOpen = !themeDrawer.hidden;
+        themeDrawer.hidden = isOpen;
+        themeBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen && audioDrawer && !audioDrawer.hidden) {
+          audioDrawer.hidden = true;
+          audioBtn?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  }
+
+  _syncThemePicker(activeId) {
+    for (const [id, chip] of this.themeChips) {
+      chip.setAttribute('aria-pressed', String(id === activeId));
+    }
   }
 
   _bindAudioControls(canvas) {
     const muteBtn = document.getElementById('btn-mute');
     const drawerBtn = document.getElementById('btn-audio-drawer');
     const drawer = document.getElementById('audio-drawer');
+    const themeDrawer = document.getElementById('theme-drawer');
+    const themeBtn = document.getElementById('btn-theme-drawer');
 
     if (muteBtn) {
       muteBtn.addEventListener('click', async () => {
@@ -104,6 +176,10 @@ class Game {
         const isOpen = !drawer.hidden;
         drawer.hidden = isOpen;
         drawerBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen && themeDrawer && !themeDrawer.hidden) {
+          themeDrawer.hidden = true;
+          themeBtn?.setAttribute('aria-expanded', 'false');
+        }
         this.audio.sfx.playUiClick();
       });
     }
@@ -278,7 +354,7 @@ class Game {
   showPauseMenu() {
     const dossier = Object.keys(DRIVERS).map((id) => {
       const p = DRIVERS[id];
-      return `<b style="color:#${p.colorHex.toString(16).padStart(6, '0')}">${p.icon} ${p.label}</b> — ${DRIVER_RULES[id]}`;
+      return `<b class="drv-${id}">${p.icon} ${p.label}</b> — ${DRIVER_RULES[id]}`;
     });
     this.menus.show({
       title: 'Paused',

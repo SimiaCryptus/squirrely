@@ -19,37 +19,47 @@ function makeInstanced(geo, mat, cap) {
 
 /** Acorns and smoke bombs lying on the road, plus lit smoke plumes (SPEC §11.7). */
 export class ItemView {
-  constructor(scene) {
+  constructor(scene, palette) {
     this.group = new THREE.Group();
     scene.add(this.group);
+    this.acornMat = new THREE.MeshLambertMaterial({ color: palette.items.acorn });
+    this.capMat = new THREE.MeshLambertMaterial({ color: palette.items.cap });
+    this.bombMat = new THREE.MeshLambertMaterial({ color: palette.items.bomb });
+    this.fuseMat = new THREE.MeshLambertMaterial({ color: palette.items.fuse });
+    this.puffMat = new THREE.MeshLambertMaterial({
+      color: palette.items.puff,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+    });
+
     const nut = new THREE.SphereGeometry(0.22, 10, 8);
     nut.scale(1, 1.25, 1);
     nut.translate(0, 0.3, 0);
-    this.acorns = makeInstanced(nut, new THREE.MeshLambertMaterial({ color: 0xa8692e }), CAP_ITEMS);
+    this.acorns = makeInstanced(nut, this.acornMat, CAP_ITEMS);
     this.acorns.castShadow = true;
     const cap = new THREE.SphereGeometry(0.21, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
     cap.translate(0, 0.42, 0);
-    this.caps = makeInstanced(cap, new THREE.MeshLambertMaterial({ color: 0x5a3a1e }), CAP_ITEMS);
+    this.caps = makeInstanced(cap, this.capMat, CAP_ITEMS);
     // smoke bomb: dark sphere with a stubby orange fuse — unmistakably not an acorn
     const bomb = new THREE.SphereGeometry(0.26, 10, 8);
     bomb.translate(0, 0.28, 0);
-    this.bombs = makeInstanced(bomb, new THREE.MeshLambertMaterial({ color: 0x2a2d33 }), CAP_ITEMS);
+    this.bombs = makeInstanced(bomb, this.bombMat, CAP_ITEMS);
     this.bombs.castShadow = true;
     const fuse = new THREE.CylinderGeometry(0.03, 0.03, 0.22, 6);
     fuse.rotateZ(0.5);
     fuse.translate(0.06, 0.6, 0);
-    this.fuses = makeInstanced(fuse, new THREE.MeshLambertMaterial({ color: 0xd88a2a }), CAP_ITEMS);
-    this.puffs = makeInstanced(
-      new THREE.SphereGeometry(1, 8, 6),
-      new THREE.MeshLambertMaterial({
-        color: 0x9aa0a8,
-        transparent: true,
-        opacity: 0.55,
-        depthWrite: false,
-      }),
-      CAP_PUFFS
-    );
+    this.fuses = makeInstanced(fuse, this.fuseMat, CAP_ITEMS);
+    this.puffs = makeInstanced(new THREE.SphereGeometry(1, 8, 6), this.puffMat, CAP_PUFFS);
     this.group.add(this.acorns, this.caps, this.bombs, this.fuses, this.puffs);
+  }
+
+  setPalette(palette) {
+    this.acornMat.color.setHex(palette.items.acorn);
+    this.capMat.color.setHex(palette.items.cap);
+    this.bombMat.color.setHex(palette.items.bomb);
+    this.fuseMat.color.setHex(palette.items.fuse);
+    this.puffMat.color.setHex(palette.items.puff);
   }
 
   update(world, time) {

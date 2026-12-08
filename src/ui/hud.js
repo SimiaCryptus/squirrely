@@ -1,5 +1,5 @@
-const hex = (n) => `#${n.toString(16).padStart(6, '0')}`;
 const $ = (id) => document.getElementById(id);
+const driverColorVar = (id) => (id === 'white' ? 'var(--color-driver-white)' : `var(--color-driver-${id})`);
 
 /** DOM HUD: score, multiplier, lives, timer, hollows, driver legend, dossier / cause-of-death cards (SPEC §17.1). */
 export class Hud {
@@ -28,7 +28,7 @@ export class Hud {
       const p = profiles[id];
       const chip = document.createElement('div');
       chip.className = 'chip';
-      chip.style.setProperty('--c', hex(p.colorHex));
+      chip.style.setProperty('--c', driverColorVar(id));
       chip.innerHTML = `<span class="swatch">${p.icon}</span><span>${id.toUpperCase()} — ${p.rule}</span>`;
       this.el.legend.appendChild(chip);
       this.chips[id] = chip;
@@ -59,10 +59,10 @@ export class Hud {
     this.cardTimer = 0;
     events.on('player:death', ({ driverId, cause }) => {
       if (cause === 'timer')
-        this.card('Out of time.', 'The clock is a driver too. Keep moving.', 0xf2c724, 2.5);
+        this.card('Out of time.', 'The clock is a driver too. Keep moving.', 'var(--color-warning)', 2.5);
       else if (driverId) {
         const p = this.profiles[driverId];
-        this.card(`${p.icon} ${p.label} got you.`, this.rules[driverId], p.colorHex, 3);
+        this.card(`${p.icon} ${p.label} got you.`, this.rules[driverId], driverColorVar(driverId), 3);
       }
     });
     events.on('nearmiss', () => {
@@ -73,21 +73,21 @@ export class Hud {
         this.card(
           'Smoke bomb!',
           'Press E to drop it — it lights itself. Traffic stops short of the plume, gawkers slow down and Red loses sight of you.',
-          0x9aa0a8,
+          'var(--color-smoke)',
           4
         );
       } else if (kind === 'acorn' && this.markSeen('tip:acorn')) {
         this.card(
           'Acorn!',
           `+${points} and a full belly — acorns restore stamina, and stamina is how fast you may hop.`,
-          0xc97a3a,
+          'var(--color-hollow-filled)',
           3.5
         );
       }
     });
     events.on('hollow', ({ remaining }) => {
       if (remaining > 0)
-        this.card('Hollow filled!', `${remaining} to go — back to the start.`, 0xc97a3a, 1.5);
+        this.card('Hollow filled!', `${remaining} to go — back to the start.`, 'var(--color-hollow-filled)', 1.5);
     });
   }
   /** Records a first-time tip; returns true if it had not been seen before. */
@@ -102,10 +102,10 @@ export class Hud {
     return true;
   }
 
-  card(title, sub, colorHex, seconds) {
+  card(title, sub, colorCss, seconds) {
     const c = this.el.card;
     c.innerHTML = `${title}<small>${sub}</small>`;
-    c.style.setProperty('--c', hex(colorHex));
+    c.style.setProperty('--c', colorCss);
     c.classList.remove('hidden');
     this.cardTimer = seconds;
   }
@@ -153,7 +153,7 @@ export class Hud {
       for (const id of on) {
         if (!this.markSeen(id)) continue;
         const pr = this.profiles[id];
-        this.card(`${pr.icon} ${pr.label} — ${pr.rule}`, this.rules[id], pr.colorHex, 3.5);
+        this.card(`${pr.icon} ${pr.label} — ${pr.rule}`, this.rules[id], driverColorVar(id), 3.5);
         break;
       }
     }

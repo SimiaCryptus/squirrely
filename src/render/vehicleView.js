@@ -4,9 +4,6 @@ import { clamp, lerp, lerpAngle } from '../core/math.js';
 
 const CAP = 128;
 // All fractions are of the body's length / height; +x is the front.
-//   body:  [lengthFrac, xOffset, topFrac, widthFrac?]              lower hull (or the cargo box / bus shell)
-//   cab:   [lengthFrac, xOffset, bottomFrac, topFrac, widthFrac?]  cabin (or rider), body-coloured (null = none)
-//   glass: [lengthFrac, xOffset, bottomFrac, topFrac, widthFrac?]  dark window band, slightly wider/longer than the cab so it reads as glass
 const SHAPE = {
   moto: {
     body: [0.9, 0.0, 0.35, 0.45],
@@ -30,16 +27,6 @@ const _m = new THREE.Matrix4(),
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'),
   _c = new THREE.Color(),
   _c2 = new THREE.Color();
-const COL = {
-  brake: new THREE.Color(0xff2a1a),
-  tail: new THREE.Color(0x4a0d0d),
-  tailNight: new THREE.Color(0x9a1c1c),
-  amber: new THREE.Color(0xffa826),
-  off: new THREE.Color(0x222222),
-  headDay: new THREE.Color(0xb8b09a),
-  headNight: new THREE.Color(0xfff3c4),
-  flash: new THREE.Color(0xffffff),
-};
 
 function makeInstanced(geo, mat, cap) {
   const m = new THREE.InstancedMesh(geo, mat, cap);
@@ -63,13 +50,24 @@ function flush(m) {
 
 /** One InstancedMesh per body type (+ cab, glass, wheels, lamps) — ≤ 22 draw calls for all traffic (SPEC §16.3). */
 export class VehicleView {
-  constructor(scene) {
+  constructor(scene, palette) {
     this.group = new THREE.Group();
     scene.add(this.group);
     this.night = false;
+    this.palette = palette;
+    this.col = {
+      brake: new THREE.Color(palette.vehicles.brake),
+      tail: new THREE.Color(palette.vehicles.tail),
+      tailNight: new THREE.Color(palette.vehicles.tailNight),
+      amber: new THREE.Color(palette.vehicles.amber),
+      off: new THREE.Color(palette.vehicles.off),
+      headDay: new THREE.Color(palette.vehicles.headDay),
+      headNight: new THREE.Color(palette.vehicles.headNight),
+      flash: new THREE.Color(palette.vehicles.flash),
+    };
     this.bodies = {};
-    const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
-    const glassMat = new THREE.MeshLambertMaterial({ color: 0x1a222c });
+    const mat = new THREE.MeshLambertMaterial();
+    this.glassMat = new THREE.MeshLambertMaterial({ color: palette.vehicles.glass });
     for (const type in BODY_TYPES) {
       const b = BODY_TYPES[type],
         sh = SHAPE[type];
@@ -84,7 +82,7 @@ export class VehicleView {
       }
       const glass = makeInstanced(
         part(b, sh.glass, sh.glass[4] ?? (sh.cab ? 0.92 : 1.06)),
-        glassMat,
+        this.glassMat,
         CAP
       );
       this.group.add(body, glass);
@@ -92,13 +90,29 @@ export class VehicleView {
     }
     this.lights = makeInstanced(
       new THREE.BoxGeometry(0.14, 0.22, 0.36),
-      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      new THREE.MeshBasicMaterial(),
       CAP * 4
     );
     const wg = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 10);
     wg.rotateX(Math.PI / 2); // axle along the vehicle's lateral axis
-    this.wheels = makeInstanced(wg, new THREE.MeshLambertMaterial({ color: 0x1b1b1f }), CAP * 4);
+    this.wheelMat = new THREE.MeshLambertMaterial({ color: palette.vehicles.wheel });
+    this.wheels = makeInstanced(wg, this.wheelMat, CAP * 4);
     this.group.add(this.lights, this.wheels);
+  }
+
+  setPalette(palette) {
+    this.palette = palette;
+    const v = palette.vehicles;
+    this.glassMat.color.setHex(v.glass);
+    this.wheelMat.color.setHex(v.wheel);
+    this.col.brake.setHex(v.brake);
+    this.col.tail.setHex(v.tail);
+    this.col.tailNight.setHex(v.tailNight);
+    this.col.amber.setHex(v.amber);
+    this.col.off.setHex(v.off);
+    this.col.headDay.setHex(v.headDay);
+    this.col.headNight.setHex(v.headNight);
+    this.col.flash.setHex(v.flash);
   }
 
   update(world, alpha, time) {
@@ -111,6 +125,7 @@ export class VehicleView {
     let nl = 0,
       nw = 0;
     const blink = Math.floor(time * 3) % 2 === 0; // 1.5 Hz indicator / hazard
+    const COL = this.col;
 
     for (const v of world.vehicles) {
       const e = this.bodies[v.bodyType];
@@ -122,7 +137,7 @@ export class VehicleView {
       const moto = v.bodyType === 'moto';
       const rollK = moto ? 0.18 : 0.05,
         rollMax = moto ? 0.4 : 0.1; // bikes lean into their swerves
-      const roll = wrecked ? 0 : clamp(-v.vz * rollK, -rollMax, rollMax); // body roll eases the eye into swerves
+      const roll = wrecked ? 0 : clamp(-v.vz * rollK, -rollMax, rollMax);
       _e.set(roll, -h, 0);
       _q.setFromEuler(_e);
       _p.set(x, 0, z);
@@ -130,7 +145,8 @@ export class VehicleView {
 
       const i = e.body.count++;
       e.body.setMatrixAt(i, _m);
-      _c.setHex(v.color);
+      const driverColor = this.palette.drivers[v.driverId]?.hex ?? v.color;
+      _c.setHex(driverColor);
       if (wrecked) _c.multiplyScalar(0.45);
       e.body.setColorAt(i, _c);
       e.glass.setMatrixAt(e.glass.count++, _m);

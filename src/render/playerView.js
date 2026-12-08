@@ -3,43 +3,41 @@ import { clamp, lerp } from '../core/math.js';
 
 /** Low-poly squirrel; interpolated hop, crouch flatten, squash, hollow shrink (SPEC §16.6). */
 export class PlayerView {
-  constructor(scene) {
+  constructor(scene, palette) {
     this.group = new THREE.Group();
     this.mesh = new THREE.Group();
     this.group.add(this.mesh);
     scene.add(this.group);
 
-    const fur = new THREE.MeshLambertMaterial({ color: 0x9a5b2b });
-    const belly = new THREE.MeshLambertMaterial({ color: 0xd9b48a });
-    const dark = new THREE.MeshLambertMaterial({ color: 0x141414 });
+    this.furMat = new THREE.MeshLambertMaterial({ color: palette.player.fur });
+    this.bellyMat = new THREE.MeshLambertMaterial({ color: palette.player.belly });
+    this.darkMat = new THREE.MeshLambertMaterial({ color: palette.player.eye });
+    this.heldMat = new THREE.MeshLambertMaterial({ color: palette.player.held });
 
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), fur);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), this.furMat);
     body.scale.set(1, 0.85, 1.35);
     body.position.y = 0.2;
-    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), belly);
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), this.bellyMat);
     chest.position.set(0, 0.16, -0.1);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), fur);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), this.furMat);
     head.position.set(0, 0.36, -0.26);
     const earGeo = new THREE.ConeGeometry(0.04, 0.09, 6);
-    const earL = new THREE.Mesh(earGeo, fur);
+    const earL = new THREE.Mesh(earGeo, this.furMat);
     earL.position.set(-0.08, 0.5, -0.26);
     const earR = earL.clone();
     earR.position.x = 0.08;
     const eyeGeo = new THREE.SphereGeometry(0.025, 6, 6);
-    const eyeL = new THREE.Mesh(eyeGeo, dark);
+    const eyeL = new THREE.Mesh(eyeGeo, this.darkMat);
     eyeL.position.set(-0.07, 0.39, -0.37);
     const eyeR = eyeL.clone();
     eyeR.position.x = 0.07;
-    this.tail = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), fur);
+    this.tail = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), this.furMat);
     this.tail.scale.set(0.8, 2.4, 0.9);
     this.tail.position.set(0, 0.42, 0.26);
     this.tail.rotation.x = -0.35;
 
     // the smoke bomb(s) in the mouth — grows when carrying two (acorns are eaten on the spot, §11.7)
-    this.held = new THREE.Mesh(
-      new THREE.SphereGeometry(0.075, 8, 6),
-      new THREE.MeshLambertMaterial({ color: 0x2a2d33 })
-    );
+    this.held = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), this.heldMat);
     this.held.position.set(0, 0.32, -0.42);
 
     for (const m of [body, chest, head, earL, earR, eyeL, eyeR, this.tail, this.held]) {
@@ -47,6 +45,13 @@ export class PlayerView {
       this.mesh.add(m);
     }
     this.hidden = false; // 1st-Squirrel view: you cannot see yourself
+  }
+
+  setPalette(palette) {
+    this.furMat.color.setHex(palette.player.fur);
+    this.bellyMat.color.setHex(palette.player.belly);
+    this.darkMat.color.setHex(palette.player.eye);
+    this.heldMat.color.setHex(palette.player.held);
   }
 
   update(p, alpha, time) {

@@ -5,13 +5,14 @@ import { VehicleView } from './vehicleView.js';
 import { PlayerView } from './playerView.js';
 import { ItemView } from './itemView.js';
 import { GRAPHICS_DEFAULTS } from '../core/settings.js';
-
-const SKY = { day: 0x9dbcd9, night: 0x0a0d14, rain: 0x5b6470, winter: 0xcbd5e0 };
+import { buildScenePalette } from '../color/scenePalette.js';
+import { defaultTheme } from '../../themes.js';
 
 /** three.js setup, lighting, resize, graphics settings; owns the road/vehicle/player views (SPEC §16). */
 export class Renderer {
-  constructor(canvas, tuning) {
+  constructor(canvas, tuning, palette = buildScenePalette(defaultTheme)) {
     this.tuning = tuning;
+    this.palette = palette;
     this.graphics = { ...GRAPHICS_DEFAULTS };
     this.gl = new THREE.WebGLRenderer({
       canvas,
@@ -23,14 +24,18 @@ export class Renderer {
     this.gl.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(SKY.day);
-    this.scene.fog = new THREE.FogExp2(SKY.day, tuning.camera.fog);
+    this.scene.background = new THREE.Color(this.palette.sky.day);
+    this.scene.fog = new THREE.FogExp2(this.palette.sky.day, tuning.camera.fog);
 
     this.camera = new THREE.PerspectiveCamera(tuning.camera.fov, 1, 0.5, 500);
     this.rig = new CameraRig(this.camera, tuning);
 
-    this.hemi = new THREE.HemisphereLight(0xdfefff, 0x4a5a3a, 0.7);
-    this.sun = new THREE.DirectionalLight(0xfff1d6, 0.95); // toned down so white bodies keep their shading
+    this.hemi = new THREE.HemisphereLight(
+      this.palette.lights.hemiSky,
+      this.palette.lights.hemiGround,
+      0.7
+    );
+    this.sun = new THREE.DirectionalLight(this.palette.lights.sunDay, 0.95);
     this.sun.castShadow = true;
     const sc = this.sun.shadow.camera;
     sc.left = -50;
@@ -43,15 +48,52 @@ export class Renderer {
     this.sun.shadow.bias = -0.0005;
     this.scene.add(this.hemi, this.sun, this.sun.target);
 
-    this.vehicles = new VehicleView(this.scene);
-    this.player = new PlayerView(this.scene);
-    this.items = new ItemView(this.scene);
+    this.vehicles = new VehicleView(this.scene, this.palette);
+    this.player = new PlayerView(this.scene, this.palette);
+    this.items = new ItemView(this.scene, this.palette);
     this.roadView = null;
     this.world = null;
     this.time = 0;
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
+  }
+
+  setPalette(palette) {
+    this.palette = palette;
+    this.hemi.color.setHex(palette.lights.hemiSky);
+    this.hemi.groundColor.setHex(palette.lights.hemiGround);
+    this.vehicles.setPalette(palette);
+    this.player.setPalette(palette);
+    this.items.setPalette(palette);
+    if (this.roadView) this.roadView.setPalette(palette);
+    this._applyAtmosphere();
+    if (!this.world) {
+      this.gl.render(this.scene, this.camera);
+    }
+  }
+
+  _applyAtmosphere() {
+    const mods = this.world?.modifiers || {};
+    const sky = mods.night
+      ? this.palette.sky.night
+      : mods.winter
+        ? this.palette.sky.winter
+        : mods.rain
+          ? this.palette.sky.rain
+          : this.palette.sky.day;
+    this.scene.background.setHex(sky);
+    this.scene.fog.color.setHex(sky);
+    this.scene.fog.density = this.tuning.camera.fog * (mods.rain ? 1.8 : mods.winter ? 1.3 : 1);
+    this.hemi.intensity = mods.night ? 0.22 : mods.rain ? 0.55 : mods.winter ? 0.85 : 0.7;
+    this.sun.intensity = mods.night ? 0.25 : mods.rain ? 0.5 : mods.winter ? 0.7 : 0.95;
+    this.sun.color.setHex(
+      mods.night
+        ? this.palette.lights.sunNight
+        : mods.winter
+          ? this.palette.lights.sunWinter
+          : this.palette.lights.sunDay
+    );
   }
 
   resize() {
@@ -92,17 +134,11 @@ export class Renderer {
     this.world = world;
     const mods = world.modifiers;
     if (this.roadView) this.roadView.dispose(this.scene);
-    this.roadView = new RoadView(this.scene, world.road, this.tuning, mods);
+    this.roadView = new RoadView(this.scene, world.road, this.tuning, mods, this.palette);
     this.rig.setup(world.road);
     this.rig.snap(world.player.x, world.player.facing);
 
-    const sky = mods.night ? SKY.night : mods.winter ? SKY.winter : mods.rain ? SKY.rain : SKY.day;
-    this.scene.background.setHex(sky);
-    this.scene.fog.color.setHex(sky);
-    this.scene.fog.density = this.tuning.camera.fog * (mods.rain ? 1.8 : mods.winter ? 1.3 : 1);
-    this.hemi.intensity = mods.night ? 0.22 : mods.rain ? 0.55 : mods.winter ? 0.85 : 0.7;
-    this.sun.intensity = mods.night ? 0.25 : mods.rain ? 0.5 : mods.winter ? 0.7 : 0.95;
-    this.sun.color.setHex(mods.night ? 0x8fa8ff : mods.winter ? 0xe6eeff : 0xfff1d6);
+    this._applyAtmosphere();
     this.vehicles.night = !!mods.night;
   }
 

@@ -31,8 +31,8 @@ export class SettingsMenu {
       const d = document.createElement('details');
       const sum = document.createElement('summary');
       sum.textContent = g.title;
-      if (g.colorHex !== undefined)
-        sum.style.color = `#${g.colorHex.toString(16).padStart(6, '0')}`;
+      if (g.id && g.id.startsWith('driver-'))
+        sum.style.color = g.id === 'driver-white' ? 'var(--color-text)' : `var(--color-${g.id})`;
       d.appendChild(sum);
       const grid = document.createElement('div');
       grid.className = 'grid';

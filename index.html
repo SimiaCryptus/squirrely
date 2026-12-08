@@ -8,6 +8,24 @@
       content="default-src 'self'; script-src 'self' blob: https://unpkg.com 'unsafe-inline'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'"
     />
     <title>Squirrely</title>
+    <script>
+      (() => {
+        try {
+          const choice = localStorage.getItem('cognotik:theme') || 'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const lightSet = new Set(['newGame', 'questLog', 'powerUp', 'rainbowRoad']);
+          const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/hud.css" />
     <script type="importmap">
@@ -55,25 +73,7 @@
   </head>
   <body>
     <canvas id="game"></canvas>
-    <a
-      href="/"
-      id="home-link"
-      style="
-        position: fixed;
-        top: 14px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 30;
-        color: var(--hud-fg, #f4efe6);
-        background: rgba(10, 12, 16, 0.55);
-        padding: 6px 14px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-size: 13px;
-        letter-spacing: 0.04em;
-      "
-      >← Home</a
-    >
+    <a href="/" id="home-link">← Home</a>
 
     <div id="hud" aria-live="polite">
       <div class="hud-tl">
@@ -97,10 +97,10 @@
       <h1>Squirrely</h1>
       <p>
         Cross the highway. Fill all four tree hollows. Every car is a driver with a personality —
-        <b style="color: #e63939">Red hunts</b>, <b style="color: #f2c724">Yellow panics</b>,
-        <b style="color: #3a7bd5">Blue swerves for you</b>,
-        <b style="color: #3fb650">Green rages in jams</b>,
-        <b style="color: #9b4fd6">Purple doesn't see you</b>, <b>White is steady</b>.
+        <b class="drv-red">Red hunts</b>, <b class="drv-yellow">Yellow panics</b>,
+        <b class="drv-blue">Blue swerves for you</b>,
+        <b class="drv-green">Green rages in jams</b>,
+        <b class="drv-purple">Purple doesn't see you</b>, <b class="drv-white">White is steady</b>.
       </p>
       <p>
         <kbd>Arrows</kbd>/<kbd>WASD</kbd> hop · <kbd>Space</kbd> dash (2 rows) · hold
@@ -117,14 +117,25 @@
       <button id="start">Start</button>
     </div>
 
-    <div class="audio-controls" role="group" aria-label="Audio controls">
+    <div class="audio-controls" role="group" aria-label="Audio and theme controls">
       <button id="btn-mute" type="button" class="btn-subtle" aria-pressed="false">
         Sound: On
       </button>
       <button id="btn-audio-drawer" type="button" class="btn-subtle" aria-expanded="false">
         Synth
       </button>
+      <button id="btn-theme-drawer" type="button" class="btn-subtle" aria-expanded="false">
+        Theme
+      </button>
     </div>
+
+    <section id="theme-drawer" class="theme-drawer" hidden>
+      <div class="drawer-header">
+        <strong>Color Theme</strong>
+        <span class="drawer-hint">Synced across Cognotik</span>
+      </div>
+      <div id="theme-grid" class="theme-grid" role="group" aria-label="Color themes"></div>
+    </section>
 
     <section id="audio-drawer" class="audio-drawer" hidden>
       <div class="drawer-header">
