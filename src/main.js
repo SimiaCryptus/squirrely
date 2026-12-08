@@ -15,7 +15,7 @@ import { Input } from './ui/input.js';
 import { Hud } from './ui/hud.js';
 import { Menus } from './ui/menus.js';
 import { SettingsMenu } from './ui/settingsMenu.js';
-import { Sfx } from './audio/sfx.js';
+import { AudioManager } from './audio/audioManager.js';
 
 const params = new URLSearchParams(location.search);
 const BODIES = Object.keys(BODY_TYPES);
@@ -48,7 +48,10 @@ class Game {
         this.startCustom();
       },
     });
-    this.sfx = new Sfx();
+    const tartletPlayer = document.getElementById('soundtrack-player');
+    this.audio = new AudioManager(tartletPlayer);
+    this.audio.loadSoundtrack('./audio/soundtrack.tartlet');
+    this._bindAudioControls(canvas);
     this.input = new Input(canvas, {
       onPause: () => this.togglePause(),
       onDebug: () => {
@@ -75,6 +78,41 @@ class Game {
         this.togglePause();
     });
     if (this.applySettings()) this.showTitle();
+    window.__game = { game: this, audio: this.audio };
+  }
+
+  _bindAudioControls(canvas) {
+    const muteBtn = document.getElementById('btn-mute');
+    const drawerBtn = document.getElementById('btn-audio-drawer');
+    const drawer = document.getElementById('audio-drawer');
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', async () => {
+        muteBtn.blur();
+        if (!this.audio.unlocked) {
+          await this.audio.unlockAndStartMusic();
+        }
+        const muted = this.audio.toggleMute();
+        muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+        muteBtn.setAttribute('aria-pressed', String(muted));
+      });
+    }
+
+    if (drawerBtn && drawer) {
+      drawerBtn.addEventListener('click', () => {
+        drawerBtn.blur();
+        const isOpen = !drawer.hidden;
+        drawer.hidden = isOpen;
+        drawerBtn.setAttribute('aria-expanded', String(!isOpen));
+        this.audio.sfx.playUiClick();
+      });
+    }
+
+    if (canvas) {
+      canvas.addEventListener('pointerdown', () => {
+        if (!this.audio.unlocked) this.audio.unlockAndStartMusic();
+      });
+    }
   }
 
   /** Rebuilds tuning / profiles / graphics from the settings. Shows an error menu and returns false if they are unusable. */
@@ -164,7 +202,7 @@ class Game {
   }
 
   start(index, carry) {
-    this.sfx.unlock();
+    this.audio.unlockAndStartMusic();
     const level = this.levelFor(index);
     try {
       if (level.endless || level.custom) validateLevel(level, this.profiles, index);
@@ -186,7 +224,7 @@ class Game {
     this.levelIndex = index;
     this.renderer.setWorld(this.world);
     this.hud.bind(this.world, events, `${index + 1} · ${level.name}`);
-    this.sfx.bind(events, this.world);
+    this.audio.bindWorld(events, this.world);
     events.on('level:complete', () => this.onComplete());
     events.on('game:over', () => this.onGameOver());
     events.on('crash', ({ x, z, severity }) => {
@@ -214,11 +252,13 @@ class Game {
     this.loop.setTimeScale(this.paused ? 0 : w.slowMoTimer > 0 ? tn.slowMoScale : 1);
     this.renderer.render(w, alpha, frameTime);
     this.hud.update(w, frameTime);
+    this.audio.updateFromWorld(frameTime, w, this.paused);
     const st = w.player.state;
     if (st !== this.lastPlayerState) {
       if (st === 'hopping') {
-        if (w.player.dur === tn.dashTime) this.sfx.dash();
-        else this.sfx.hop();
+        const xNorm = clamp((w.player.x + tn.playerXLimit) / (2 * tn.playerXLimit), 0, 1);
+        if (w.player.dur === tn.dashTime) this.audio.sfx.playDash(xNorm);
+        else this.audio.sfx.playHop(xNorm);
       }
       this.lastPlayerState = st;
     }

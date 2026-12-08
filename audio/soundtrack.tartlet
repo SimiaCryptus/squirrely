@@ -1,0 +1,92 @@
+// Squirrely — Playful Woodland Folk-Bluegrass Soundtrack (G major, 114 BPM)
+setcpm(114 / 4);
+
+// --- Global adaptive soundtrack parameters ---
+const filterHz = param('cutoff', 1350, 350, 4200);
+const spaceAmt = param('space', 0.26, 0.05, 0.78);
+const energyLvl = param('energy', 0.42, 0.15, 0.95);
+const tensionLvl = param('tension', 0.18, 0.08, 0.92);
+
+// --- Woodland ambience (orbit 0): birdsong & light breeze ---
+woods: stack(
+  s('bird').slow(4).pan(0.76).gain(0.09),
+  s('wind').slow(8).intensity(0.18).gain(0.05)
+)
+  .orbit(0)
+  .room(spaceAmt);
+
+// --- Bouncy acoustic skiffle train-beat (orbit 0) ---
+drums: s('bd ~ bd ~, ~ [rim,sd] ~ [rim,sd], hh*8')
+  .swing(8)
+  .orbit(0)
+  .lpf(3600)
+  .gain(0.44)
+  .room(0.12);
+
+// --- Alternating root-fifth acoustic country bass (G -> C -> D -> Em) ---
+bass: note('<[g1 d2]*2 [c2 g1]*2 [d2 a1]*2 [e2 b1]*2>')
+  .s('triangle')
+  .orbit(0)
+  .lpf(filterHz)
+  .attack(0.008)
+  .decay(0.22)
+  .sustain(0.28)
+  .release(0.12)
+  .gain(0.46);
+
+// --- Bright banjo / acoustic guitar strum with resonant can-body twang ---
+chords: note('<[g3,b3,d4] [c4,e4,g4] [d3,f#3,a3] [e3,g3,b3]>')
+  .struct('x ~ x x ~ x x ~')
+  .s('triangle')
+  .timbre('bright')
+  .body('can')
+  .bodymix(0.25)
+  .orbit(0)
+  .lpf(2800)
+  .attack(0.002)
+  .decay(0.22)
+  .sustain(0)
+  .release(0.18)
+  .pan(0.38)
+  .room(spaceAmt)
+  .gain(0.24);
+
+// --- Urgent country-fiddle warning line rising with highway traffic & Red hunter ---
+tension: n('<4 5 6 4 5 7 6 4>*2')
+  .scale('G4:mixolydian')
+  .s('sawtooth')
+  .timbre('reed')
+  .vib(5.5)
+  .vibdepth(0.12)
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.025)
+  .decay(0.16)
+  .sustain(0.45)
+  .release(0.15)
+  .gain(tensionLvl)
+  .velocity(0.42)
+  .slow(2);
+
+// --- Nimble woodland flute melody darting across the meadow (orbit 1) ---
+squirrel: n('0 2 4 7 9 7 4 2')
+  .add('<0 3 4 5>')
+  .scale('G4:major')
+  .s('sine')
+  .timbre('hollow')
+  .vib(5)
+  .vibdepth(0.1)
+  .orbit(1)
+  .lpf(filterHz)
+  .delay(0.22)
+  .delaytime(3 / 16)
+  .delayfeedback(0.24)
+  .pan(sine.range(0.24, 0.76).slow(5))
+  .attack(0.025)
+  .decay(0.18)
+  .sustain(0.32)
+  .release(0.18)
+  .gain(energyLvl)
+  .velocity(0.44)
+  .every(4, (p) => p.rev());

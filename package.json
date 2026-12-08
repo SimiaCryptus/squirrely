@@ -7,6 +7,7 @@
   "scripts": {
     "start": "npx serve .",
     "test": "node --test test/*.test.js",
+    "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8",
     "headless": "node tools/headless.js --level l04 --seeds 20 --seconds 60"
   }
 }

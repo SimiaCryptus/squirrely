@@ -181,3 +181,84 @@
     opacity: 1;
   }
 }
+
+/* Tartlet adaptive audio controls & collapsible Synth drawer */
+.audio-controls {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-subtle {
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--hud-fg);
+  background: var(--hud-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.btn-subtle:hover {
+  background: rgba(24, 28, 36, 0.8);
+  border-color: var(--accent);
+}
+.btn-subtle[aria-pressed='true'],
+.btn-subtle[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.audio-drawer {
+  position: fixed;
+  bottom: 58px;
+  left: 16px;
+  z-index: 31;
+  width: min(520px, calc(100vw - 32px));
+  max-height: 62vh;
+  overflow: auto;
+  background: rgba(12, 15, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+.audio-drawer[hidden] {
+  display: none;
+}
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.drawer-header strong {
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+.drawer-hint {
+  font-size: 12px;
+  opacity: 0.72;
+}
+tartlet-player {
+  display: block;
+  --tt-accent: var(--color-brand, var(--accent));
+  --tt-accent-2: var(--color-accent, #6fd36f);
+  --tt-bg: var(--color-surface-2, #151a1f);
+  --tt-fg: var(--color-text, var(--hud-fg));
+  --tt-muted: var(--color-text-muted, #9aa4b2);
+  --tt-border: var(--color-border, #323944);
+  --tt-error: var(--color-danger, #ff5a4a);
+  --tt-warning: var(--color-warning, var(--accent));
+  --tt-info: var(--color-accent, #3a7bd5);
+}
