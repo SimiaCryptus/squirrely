@@ -1,39 +1,46 @@
 # Squirrely
 
+**Cross a living 3D highway where every driver has a personality, an opinion about traffic, and a very different reaction to a squirrel.**
+
 ## What is this?
 
-Squirrely is a browser-based arcade game about a squirrel trying to survive a highway crossing. You're not just dodging generic traffic — every car on the road is a "driver" with its own personality and behavior. Your job is simple to state and hard to master: get acorns off the road and stash them safely in one of four tree hollows on the far side, without getting flattened.
+Squirrely is a browser-based arcade road-crossing game set on a multi-lane 3D highway. Your goal is straightforward to picture and deceptively tricky to pull off: hop across oncoming lanes of traffic, forage acorns and smoke bombs off the asphalt, and reach all four tree hollows on the far verge before the clock runs out.
 
-## The idea behind it
+Unlike classic lane-dodgers where cars glide along on rails, every vehicle in Squirrely runs on a traffic physics model and belongs to one of six driver temperaments. Drivers speed up, brake for slower cars ahead, change lanes to pass, honk at each other, and pile into wrecks when someone panics.
 
-Classic road-crossing games (think Frogger) treat traffic as a rhythm puzzle — cars move in predictable lanes and you time your hops. Squirrely keeps that hopping, timing-based core, but adds a layer of "reading" the road. Instead of anonymous obstacles, each vehicle color represents a distinct temperament:
+You can play from an overhead angled camera or flip into first-person "1st-Squirrel" view right down at bumper height. Climb through handcrafted levels — each introducing new driver personalities, wider highways, and harsher weather — and push into an endless highway beyond, or open the Settings panel to build your own custom road.
 
-- **Red** actively hunts you down.
-- **Yellow** panics and drives erratically.
-- **Blue** swerves out of its way to avoid you.
-- **Green** gets aggressive and rages when traffic jams up.
-- **Purple** simply doesn't notice you at all.
-- **White** just drives steady, no surprises.
+## The idea in brief
 
-This turns the traffic into something you have to psychologically anticipate rather than purely mechanically time. You start reading the road the way you might read personalities in real traffic — "that one's going to swerve at me," "that one won't even see me coming."
+Traditional road-crossing games are pure rhythm puzzles: memorize the gaps, tap forward on the beat. Squirrely keeps that crisp grid-hopping core, then swaps out predictable obstacles for simulated drivers who react to traffic and to you in distinct ways:
 
-On top of survival, there's a light risk/reward foraging loop: acorns are scattered on the road, you can carry up to two in your mouth at once, and you need to ferry them safely to tree hollows to fill them all and complete the level. Smoke bombs are mixed in among the acorns — you can't bank those for points, but you can drop them as a roadside distraction to throw off pursuing traffic, adding a small tactical option to an otherwise fast, reflexive game.
+- **White (Steady)** drives by the book and holds a predictable line.
+- **Purple (Distracted)** barely notices you're there until it's too late.
+- **Yellow (Panicked)** overreacts and drives erratically when startled.
+- **Green (Road-Rager)** loses patience in traffic jams and charges aggressively.
+- **Blue (Good Samaritan)** tries to swerve out of your way — which can save you or box you in.
+- **Red (Hunter)** actively locks onto you and tries to run you down.
 
-## The controls and feel
-
-Movement is grid-based hopping (arrow keys or WASD), with a dash move that covers two rows at once for emergency escapes, and a crouch to stay low and cautious. There's even a taunt button, for players who like living dangerously or just enjoy the flavor. On touchscreens, the same vocabulary of moves maps to swipes, taps, and holds, so it plays naturally on mobile as well as desktop.
-
-The whole experience is rendered in a lightweight 3D style, giving the road, trees, and vehicles some depth and dimension beyond a flat top-down grid, while keeping the core gameplay simple enough to pick up in seconds.
+Every hop spends stamina, so you can't sprint blindly forever. Pause or hold crouch to catch your breath, snack on road acorns to refill stamina and rack up multiplier points, or carry smoke bombs and drop them on the asphalt to throw up a thick plume that halts approaching traffic.
 
 ## Why it's interesting
 
-Squirrely is a good example of how a small change to a well-worn genre — giving obstacles "personality" instead of pure predictability — can meaningfully change how a game feels to play. It rewards pattern recognition and quick decision-making, but the patterns are dressed up as behavior rather than raw math, which makes the game feel more alive and a bit more mischievous.
-
-It's also a nice showcase of squeezing a lot of expressiveness (six distinct traffic behaviors, a carrying/banking mechanic, environmental tools like smoke bombs, multi-input support) out of a compact, browser-playable arcade game — no installs, no accounts, just open a page and start dodging traffic.
+- **Readable AI instead of fixed patterns.** Once you learn what each paint color means, you stop counting beats and start reading intentions. You can bait a Red hunter into braking late, step aside as a Blue driver swerves around you, or watch impatient Green drivers trigger a chain-reaction pileup that clears a gap across three lanes.
+- **Risk-and-reward stamina, foraging, and near misses.** Dashing leaps two rows at once for clutch escapes, while crouching recovers stamina faster and keeps you low. Venturing into busy lanes for acorns boosts your score multiplier and energy, grazing past fast cars triggers brief slow-motion near-miss combos, and carrying a smoke bomb gives you an emergency tactical reset.
+- **Escalating hazards and road conditions.** Early crossings start calm so you can learn each driver type one by one. Later levels layer in fast motorcycles that weave inside their lane, shoulders and medians, night visibility, rain, rush-hour gridlock, and icy winter roads where nobody stops in time.
+- **Deeply tunable sandbox.** Open the Settings panel to adjust traffic physics, driver temperaments, scoring rules, camera angles, or spin up a Custom Game with your own lane count, speed limits, weather, and driver mix.
 
 ## Who might enjoy this
 
-- Fans of classic arcade road-crossing games looking for a modern twist.
-- Casual players who want a quick, replayable browser game with some depth to master.
-- Anyone curious about how simple "personality" rules can make simple AI feel more dynamic and readable.
-- People who enjoy speedrunning or optimizing risk/reward loops — deciding when to grab a second acorn, when to dash, and when to just get out of the road alive.
+- Fans of classic arcade road-crossers like Frogger or Crossy Road looking for reactive, emergent traffic.
+- Players who enjoy quick, replayable runs with a high skill ceiling — chasing near-miss slow-motion combos, score multipliers, and clean crossings.
+- Anyone curious about emergent traffic simulation, where simple driver rules create believable jams, swerves, and chaos.
+- Tinkerers who enjoy tuning game physics or sharing a brutally icy, all-Red custom highway with friends.
+
+## Playing a game
+
+On desktop, use **Arrow keys** or **WASD** to hop, **Space** to dash two rows, hold **Shift** to crouch, **T** to taunt nearby drivers, **E** to drop a smoke bomb, **V** to toggle 1st-Squirrel view, and **Esc** to pause.
+
+On touchscreens, swipe to hop, tap to taunt, double-tap to dash, long-press to drop smoke, and hold with two fingers to crouch.
+
+Squirrely runs directly in your browser with zero installs and includes a live adaptive soundtrack (with an interactive Synth drawer) and synced color themes. Your starting level, camera view, seed, and custom road choices stay synced in the URL so you can bookmark or share any setup with a single link.

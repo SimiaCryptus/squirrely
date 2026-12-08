@@ -29,38 +29,23 @@ body {
 canvas#game {
   display: block;
   width: 100vw;
-  height: 100vh;
+  height: calc(100vh - var(--cognotik-bar-height, 0px));
+  height: calc(100dvh - var(--cognotik-bar-height, 0px));
   touch-action: none;
-}
-#home-link {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
-  color: var(--color-text);
-  background: var(--hud-bg);
-  border: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
-  padding: 6px 14px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-#home-link:hover {
-  border-color: var(--color-brand);
-  color: var(--color-brand);
 }
 .overlay {
   position: fixed;
-  inset: 0;
+  top: var(--cognotik-bar-height, 0px);
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background: color-mix(in oklab, var(--color-canvas) 88%, transparent);
   text-align: center;
-  padding: 24px;
+  padding: max(24px, var(--cognotik-safe-top, 0px)) 24px 24px;
   z-index: 20;
 }
 .overlay.hidden {
@@ -90,6 +75,12 @@ canvas#game {
 }
 .overlay button:hover {
   background: var(--color-brand-hover);
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 .drv-red {
   color: var(--color-driver-red);
@@ -121,7 +112,7 @@ kbd {
 .settings {
   justify-content: flex-start;
   overflow-y: auto;
-  padding: 24px 16px 40px;
+  padding: max(24px, var(--cognotik-safe-top, 0px)) 16px 40px;
   z-index: 21;
 }
 .settings h1 {

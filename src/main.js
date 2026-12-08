@@ -3,7 +3,8 @@ import { TUNING } from './data/tuning.js';
 import { DRIVERS, DRIVER_RULES } from './data/drivers.js';
 import { LEVELS, endlessLevel, customLevel } from './data/levels.js';
 import { validateAll, validateLevel } from './core/config.js';
-import { Settings, deepClone } from './core/settings.js';
+import { Settings, CUSTOM_DEFAULTS, deepClone } from './core/settings.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 import { EventBus } from './core/events.js';
 import { createLoop } from './core/loop.js';
 import { clamp } from './core/math.js';
@@ -20,7 +21,6 @@ import { themes as THEME_MANIFEST, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { buildScenePalette } from './color/scenePalette.js';
 
-const params = new URLSearchParams(location.search);
 const BODIES = Object.keys(BODY_TYPES);
 
 class Game {
@@ -31,11 +31,82 @@ class Game {
       drivers: DRIVERS,
       storage: window.localStorage,
     });
+    this.urlSettings = createUrlSettings({
+      schema: {
+        level: {
+          default: 1,
+          parse: parsers.int(1, 99, 1),
+        },
+        seed: {
+          default: null,
+          parse: (raw) => {
+            const n = Number.parseInt(raw, 10);
+            return Number.isFinite(n) ? n >>> 0 : null;
+          },
+          serialize: (v) => (v == null ? null : String(v >>> 0)),
+        },
+        view: {
+          default: 'top',
+          parse: parsers.enumOf(['top', 'fp'], 'top'),
+        },
+        mode: {
+          default: 'campaign',
+          parse: parsers.enumOf(['campaign', 'custom'], 'campaign'),
+        },
+        lanes: {
+          default: CUSTOM_DEFAULTS.lanesEach,
+          parse: parsers.int(1, 6, CUSTOM_DEFAULTS.lanesEach),
+        },
+        speed: {
+          default: CUSTOM_DEFAULTS.baseSpeed,
+          parse: parsers.int(6, 40, CUSTOM_DEFAULTS.baseSpeed),
+        },
+        density: {
+          default: CUSTOM_DEFAULTS.density,
+          parse: parsers.int(4, 80, CUSTOM_DEFAULTS.density),
+        },
+        night: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
+        rain: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
+        winter: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
+        rush: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
+      },
+    });
+    const rawParams = new URLSearchParams(window.location.search);
+    const initialUrl = this.urlSettings.read();
+    if (rawParams.has('view')) {
+      this.settings.set('graphics.firstPerson', initialUrl.view === 'fp');
+    }
+    if (rawParams.has('lanes')) this.settings.set('custom.lanesEach', initialUrl.lanes);
+    if (rawParams.has('speed')) this.settings.set('custom.baseSpeed', initialUrl.speed);
+    if (rawParams.has('density')) this.settings.set('custom.density', initialUrl.density);
+    if (rawParams.has('night')) this.settings.set('custom.night', initialUrl.night);
+    if (rawParams.has('rain')) this.settings.set('custom.rain', initialUrl.rain);
+    if (rawParams.has('winter')) this.settings.set('custom.winter', initialUrl.winter);
+    if (rawParams.has('rush')) this.settings.set('custom.rushHour', initialUrl.rush);
+
     // effective config: rebuilt in place from the settings so renderer, HUD and world share one object
     this.tuning = deepClone(TUNING);
     this.profiles = deepClone(DRIVERS);
     this.graphics = this.settings.build('graphics');
     this.custom = null; // custom-game definition while a custom game runs
+    this.startLevelIndex = clamp(initialUrl.level - 1, 0, 98);
+    this.explicitSeed = initialUrl.seed;
     const canvas = document.getElementById('game');
     this.renderer = new Renderer(canvas, this.tuning);
     this.hud = new Hud(DRIVERS, DRIVER_RULES, this.tuning);
@@ -64,7 +135,9 @@ class Game {
       },
     });
     const tartletPlayer = document.getElementById('soundtrack-player');
-    this.audio = new AudioManager(tartletPlayer);
+    this.audio = new AudioManager(tartletPlayer, {
+      onStateChange: (prefs) => this._syncMuteButton(prefs.muted),
+    });
     this.audio.loadSoundtrack('./audio/soundtrack.tartlet');
     this._bindAudioControls(canvas);
     this.input = new Input(canvas, {
@@ -85,15 +158,34 @@ class Game {
     this.paused = false;
     this.lastPlayerState = 'idle';
     this.best = Number(localStorage.getItem('squirrely.best')) || 0;
-    this.baseSeed = params.has('seed')
-      ? Number(params.get('seed')) >>> 0
-      : (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+    this.baseSeed =
+      this.explicitSeed != null
+        ? this.explicitSeed
+        : (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+    this.urlSettings.onNavigate((next) => {
+      this.startLevelIndex = clamp(next.level - 1, 0, 98);
+      if (next.seed != null) {
+        this.explicitSeed = next.seed;
+        this.baseSeed = next.seed;
+      }
+      const fp = next.view === 'fp';
+      if (fp !== this.graphics.firstPerson) {
+        this.graphics.firstPerson = fp;
+        this.settings.set('graphics.firstPerson', fp);
+        this.renderer.setFirstPerson(fp);
+      }
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.world && !this.paused && this.world.status === 'playing')
         this.togglePause();
     });
     if (this.applySettings()) this.showTitle();
-    window.__game = { game: this, audio: this.audio, themeSync: this.themeSync };
+    window.__game = {
+      game: this,
+      audio: this.audio,
+      themeSync: this.themeSync,
+      urlSettings: this.urlSettings,
+    };
   }
 
   _bindThemeControls() {
@@ -151,6 +243,31 @@ class Game {
     }
   }
 
+  _syncMuteButton(muted) {
+    const muteBtn = document.getElementById('btn-mute');
+    if (!muteBtn) return;
+    muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    muteBtn.setAttribute('aria-pressed', String(Boolean(muted)));
+  }
+
+  _syncUrl() {
+    const c = this.settings.build('custom');
+    const isCustom = Boolean(this.custom);
+    this.urlSettings.write({
+      level: isCustom ? 1 : this.world ? this.levelIndex + 1 : this.startLevelIndex + 1,
+      seed: this.explicitSeed,
+      view: this.graphics.firstPerson ? 'fp' : 'top',
+      mode: isCustom ? 'custom' : 'campaign',
+      lanes: c.lanesEach,
+      speed: c.baseSpeed,
+      density: c.density,
+      night: Boolean(c.night),
+      rain: Boolean(c.rain),
+      winter: Boolean(c.winter),
+      rush: Boolean(c.rushHour),
+    });
+  }
+
   _bindAudioControls(canvas) {
     const muteBtn = document.getElementById('btn-mute');
     const drawerBtn = document.getElementById('btn-audio-drawer');
@@ -159,14 +276,14 @@ class Game {
     const themeBtn = document.getElementById('btn-theme-drawer');
 
     if (muteBtn) {
+      this._syncMuteButton(this.audio.muted);
       muteBtn.addEventListener('click', async () => {
         muteBtn.blur();
-        if (!this.audio.unlocked) {
+        const muted = this.audio.toggleMute();
+        this._syncMuteButton(muted);
+        if (!muted && !this.audio.unlocked) {
           await this.audio.unlockAndStartMusic();
         }
-        const muted = this.audio.toggleMute();
-        muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-        muteBtn.setAttribute('aria-pressed', String(muted));
       });
     }
 
@@ -221,6 +338,7 @@ class Game {
     Object.assign(this.profiles, profiles);
     this.graphics = this.settings.build('graphics');
     this.renderer.applyGraphics(this.graphics);
+    this._syncUrl();
     return true;
   }
 
@@ -233,9 +351,8 @@ class Game {
     this.custom = null;
     this.paused = false;
     this.world = null;
-    const startAt = params.has('level')
-      ? clamp(Number(params.get('level')) - 1, 0, LEVELS.length - 1)
-      : 0;
+    const startAt = this.startLevelIndex;
+    this._syncUrl();
     const lines = [...this.menus.intro];
     if (this.best > 0) lines.push(`Best score: <b>${this.best}</b>`);
     if (this.settings.modified) lines.push('<i>Custom settings are active.</i>');
@@ -275,6 +392,7 @@ class Game {
     this.settings.set('graphics.firstPerson', on);
     this.settings.save();
     this.renderer.setFirstPerson(on);
+    this._syncUrl();
   }
 
   start(index, carry) {
@@ -298,6 +416,8 @@ class Game {
     const seed = (this.baseSeed + Math.imul(index + 1, 0x9e3779b9)) >>> 0;
     this.world = new World({ level, drivers, tuning: this.tuning, seed, events, carry });
     this.levelIndex = index;
+    this.startLevelIndex = index;
+    this._syncUrl();
     this.renderer.setWorld(this.world);
     this.hud.bind(this.world, events, `${index + 1} · ${level.name}`);
     this.audio.bindWorld(events, this.world);

@@ -9,8 +9,8 @@
   position: absolute;
 }
 .hud-tl {
-  top: 14px;
-  left: 16px;
+  top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
+  left: max(16px, var(--cognotik-safe-left, 0px));
   display: flex;
   gap: 14px;
   align-items: baseline;
@@ -61,8 +61,8 @@
   background: var(--color-danger);
 }
 .hud-tr {
-  top: 14px;
-  right: 16px;
+  top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
   text-align: right;
   background: var(--hud-bg);
   border: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
@@ -82,7 +82,7 @@
   color: var(--color-text-muted);
 }
 .hud-bc {
-  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -100,8 +100,8 @@
   box-shadow: 0 0 10px var(--color-hollow-filled);
 }
 .hud-br {
-  bottom: 16px;
-  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -189,8 +189,8 @@
 /* Bottom-left controls: Audio + Synth + Theme */
 .audio-controls {
   position: fixed;
-  bottom: 16px;
-  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
   z-index: 30;
   display: flex;
   gap: 8px;
@@ -223,8 +223,8 @@
 .audio-drawer,
 .theme-drawer {
   position: fixed;
-  bottom: 58px;
-  left: 16px;
+  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
   z-index: 31;
   background: color-mix(in oklab, var(--color-surface-1) 96%, transparent);
   border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
@@ -236,6 +236,7 @@
 .audio-drawer {
   width: min(520px, calc(100vw - 32px));
   max-height: 62vh;
+  max-height: 62dvh;
   overflow: auto;
 }
 .theme-drawer {
@@ -309,4 +310,16 @@ tartlet-player {
   --tt-error: var(--color-danger);
   --tt-warning: var(--color-warning);
   --tt-info: var(--color-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  #timer.low,
+  .chip.pulse {
+    animation: none;
+  }
+  #mult,
+  #stamina-fill,
+  .chip,
+  .btn-subtle {
+    transition: none;
+  }
 }
