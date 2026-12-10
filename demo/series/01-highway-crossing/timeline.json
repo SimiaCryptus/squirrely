@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-highway-crossing",
+  "title": "Episode 1 — Crossing the Highway & Tree Hollows",
+  "projectName": "Squirrely",
+  "generatedAt": "2026-12-10T20:09:06.186Z",
+  "clockOriginEpochMs": 1796933285081,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 53720,
+    "rawVideoDurationMs": 53200
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 13,
+      "endMs": 2535,
+      "durationMs": 2522,
+      "label": "Crossing the Highway"
+    },
+    "gameplay": {
+      "startMs": 2535,
+      "endMs": 50040,
+      "durationMs": 47505,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 50040,
+      "endMs": 53922,
+      "durationMs": 3882,
+      "label": "Explore Squirrely · Reactive 3D Highway"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Core highway crossing, stamina, dash, and tree hollows",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 53924,
+        "durationMs": 54035
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Crossing the Highway",
+      "startMs": 13,
+      "endMs": 2535,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Crossing the Highway",
+        "subtitle": "Hop across living three-D traffic, manage stamina, dash over gaps, and fill tree hollows.",
+        "commands": [
+          "Arrows / WASD",
+          "Shift Crouch",
+          "Space Dash"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2522
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3428,
+      "endMs": 11748,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Squirrely — a three-D highway crossing game where every vehicle is driven by an AI personality, not a fixed rail pattern.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "title-screen",
+      "startMs": 12228,
+      "endMs": 12335,
+      "data": {
+        "slug": "title-screen",
+        "narrative": "Title screen introducing the six driver personalities, keyboard controls, and game modes.",
+        "imageRelPath": "screenshots/01-title-screen.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 107
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12335,
+      "endMs": 21695,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's jump into Level One, Quiet Road. Steady White drivers hold predictable lanes, giving you space to learn the rhythm of hopping across traffic.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Start",
+      "startMs": 13115,
+      "endMs": 13792,
+      "point": {
+        "x": 438.9,
+        "y": 736.3,
+        "normX": 0.3048,
+        "normY": 0.7363
+      },
+      "box": {
+        "x": 382.2,
+        "y": 710.8,
+        "width": 113.6,
+        "height": 51,
+        "normX": 0.2654,
+        "normY": 0.7108,
+        "normWidth": 0.0789,
+        "normHeight": 0.051
+      },
+      "target": {
+        "tag": "button",
+        "text": "Start"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12348
+      },
+      "id": 5,
+      "durationMs": 677
+    },
+    {
+      "kind": "screenshot",
+      "label": "level-one-start",
+      "startMs": 22180,
+      "endMs": 22596,
+      "data": {
+        "slug": "level-one-start",
+        "narrative": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators.",
+        "imageRelPath": "screenshots/02-level-one-start.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 416
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22596,
+      "endMs": 31556,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 3,
+        "text": "Every hop spends stamina on the top-left bar. Resting on the grassy median — or holding Shift to crouch low — refills your energy quickly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 22629,
+      "endMs": 22914,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 8,
+      "durationMs": 285
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 23016,
+      "endMs": 23298,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 9,
+      "durationMs": 282
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 23457,
+      "endMs": 23742,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 10,
+      "durationMs": 285
+    },
+    {
+      "kind": "screenshot",
+      "label": "median-crossing",
+      "startMs": 32031,
+      "endMs": 32407,
+      "data": {
+        "slug": "median-crossing",
+        "narrative": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view.",
+        "imageRelPath": "screenshots/03-median-crossing.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 376
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 32407,
+      "endMs": 41047,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 4,
+        "text": "Pressing Space launches a two-row dash across open asphalt. Guide your squirrel to the far verge and hop into an open tree hollow to score!",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "key",
+      "label": "ArrowLeft",
+      "startMs": 32476,
+      "endMs": 32694,
+      "data": {
+        "key": "ArrowLeft"
+      },
+      "id": 13,
+      "durationMs": 218
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 33186,
+      "endMs": 33427,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 14,
+      "durationMs": 241
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 33589,
+      "endMs": 33827,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 15,
+      "durationMs": 238
+    },
+    {
+      "kind": "screenshot",
+      "label": "hollow-filled",
+      "startMs": 41536,
+      "endMs": 41961,
+      "data": {
+        "slug": "hollow-filled",
+        "narrative": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points.",
+        "imageRelPath": "screenshots/04-hollow-filled.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 425
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 41961,
+      "endMs": 49561,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 5,
+        "text": "One tree hollow filled and the score climbs! Fill all four hollows before the timer runs out to advance to the next highway.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Squirrely · Reactive 3D Highway",
+      "startMs": 50040,
+      "endMs": 53922,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Squirrely · Reactive 3D Highway",
+        "repoUrl": "https://games.cognotik.com/games/squirrely/",
+        "installCmd": "npx serve games/squirrely",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3882
+    }
+  ]
+}

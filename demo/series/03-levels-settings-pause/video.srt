@@ -1,0 +1,20 @@
+1
+00:00:05,495 --> 00:00:17,815
+Later levels layer on atmospheric hazards — and every level, seed, and custom setup syncs right into the URL. Here is Level Nine, Night Shift, where headlights pierce the dark.
+
+2
+00:00:21,002 --> 00:00:29,882
+Level Twelve, Black Ice, turns the asphalt into a slick winter highway where braking distances stretch and nobody stops in time.
+
+3
+00:00:30,820 --> 00:00:38,500
+Pressing Escape pauses the simulation and opens the full Driver Dossier, letting you review every personality rule mid-run.
+
+4
+00:00:39,435 --> 00:00:50,235
+From Pause or the Title screen, Settings exposes every tuning knob — physics, driver temperaments, and a Custom Game builder with your own lanes, speed limits, and weather.
+
+5
+00:00:51,135 --> 00:00:59,615
+One click launches your custom highway immediately, and pausing lets you return cleanly to the Title screen whenever you are ready for a fresh run.
+

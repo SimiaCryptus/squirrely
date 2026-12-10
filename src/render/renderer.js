@@ -122,6 +122,10 @@ export class Renderer {
   /** 1st-Squirrel view (§16.7): first-person rig, wide lens, close near plane, and no squirrel in shot. */
   setFirstPerson(on) {
     this.graphics.firstPerson = on;
+    if (this.world?.classic) {
+      this.setClassicCamera(true);
+      return;
+    }
     this.rig.mode = on ? 'first' : 'top';
     this.camera.fov = on ? this.graphics.fpFov : this.tuning.camera.fov;
     this.camera.near = on ? 0.05 : 0.5;
@@ -130,12 +134,27 @@ export class Renderer {
     if (this.world) this.rig.snap(this.world.player.x, this.world.player.facing);
   }
 
+  /** Classic Frogger-style locked top-down 2D lane view. */
+  setClassicCamera(on) {
+    if (on) {
+      this.rig.mode = 'classic';
+      this.camera.fov = this.tuning.camera.fov;
+      this.camera.near = 0.5;
+      this.camera.updateProjectionMatrix();
+      this.player.hidden = false;
+      if (this.world) this.rig.setup(this.world.road);
+    } else {
+      this.setFirstPerson(!!this.graphics.firstPerson);
+    }
+  }
+
   setWorld(world) {
     this.world = world;
     const mods = world.modifiers;
     if (this.roadView) this.roadView.dispose(this.scene);
     this.roadView = new RoadView(this.scene, world.road, this.tuning, mods, this.palette);
     this.rig.setup(world.road);
+    this.setClassicCamera(Boolean(world.classic));
     this.rig.snap(world.player.x, world.player.facing);
 
     this._applyAtmosphere();

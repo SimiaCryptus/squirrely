@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Pressing Escape pauses the simulation and opens the full Driver Dossier, letting you review every personality rule mid-run.",
+  "durationMs": 7680,
+  "createdAt": "2026-12-10T20:10:04.224Z"
+}

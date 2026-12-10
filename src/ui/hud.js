@@ -20,6 +20,7 @@ export class Hud {
       hint: $('hint'),
       stamina: $('stamina'),
       staminaFill: $('stamina-fill'),
+      classicBadge: $('classic-badge'),
     };
     this.el.hint.innerHTML =
       '💣 Carrying a smoke bomb — press <kbd>E</kbd> (long‑press on touch) to drop and light it. Traffic stops short of the plume.';
@@ -51,15 +52,25 @@ export class Hud {
     }
   }
 
+  setClassicBadge(on) {
+    if (this.el.classicBadge) this.el.classicBadge.hidden = !on;
+  }
+
   bind(world, events, label) {
     this.world = world;
     this.label = label;
+    const isClassic = Boolean(world.classic);
+    this.setClassicBadge(isClassic);
+    if (this.el.legend) this.el.legend.style.display = isClassic ? 'none' : '';
+    if (this.el.mouth) this.el.mouth.style.display = isClassic ? 'none' : '';
     for (const id in this.chips) this.chips[id].classList.toggle('locked', !world.level.mix[id]);
     this.el.card.classList.add('hidden');
     this.cardTimer = 0;
     events.on('player:death', ({ driverId, cause }) => {
       if (cause === 'timer')
         this.card('Out of time.', 'The clock is a driver too. Keep moving.', 'var(--color-warning)', 2.5);
+      else if (isClassic)
+        this.card('Squashed!', 'Time your hops with the constant-speed lane rhythm.', 'var(--color-brand)', 2.5);
       else if (driverId) {
         const p = this.profiles[driverId];
         this.card(`${p.icon} ${p.label} got you.`, this.rules[driverId], driverColorVar(driverId), 3);
@@ -149,7 +160,7 @@ export class Hud {
     }
 
     // dossier card on a driver type's first on-screen appearance (§13.3)
-    if (world.status === 'playing' && p.alive && this.cardTimer <= 0) {
+    if (!world.classic && world.status === 'playing' && p.alive && this.cardTimer <= 0) {
       for (const id of on) {
         if (!this.markSeen(id)) continue;
         const pr = this.profiles[id];

@@ -1,0 +1,63 @@
+{
+  "projectName": "Squirrely",
+  "tagline": "Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting AI drivers.",
+  "repoUrl": "games.cognotik.com/games/squirrely/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#131921",
+    "surface": "#1f242d",
+    "brand": "#ecba21",
+    "accent": "#61bcff",
+    "text": "#e5ecf5",
+    "textMuted": "#b1b8c1"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Squirrely",
+    "subtitle": "3D highway crossing with AI driver personalities, smoke bombs, and 1st-squirrel view.",
+    "badges": [
+      "6 Driver Personalities",
+      "1st-Squirrel & Overhead",
+      "8 ThemeCAD Palettes"
+    ]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Squirrely",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/squirrely/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-highway-crossing",
+      "label": "Crossing the Highway & Tree Hollows"
+    },
+    {
+      "slug": "02-driver-personalities-hazards",
+      "label": "Driver Personalities, Smoke Bombs & 1st-Squirrel View"
+    },
+    {
+      "slug": "03-levels-settings-pause",
+      "label": "Weather Hazards, Pause Dossier & Custom Highway"
+    },
+    {
+      "slug": "04-themes-and-audio",
+      "label": "Perceptual Themes & Adaptive Soundtrack"
+    }
+  ]
+}

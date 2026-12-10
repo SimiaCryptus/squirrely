@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-driver-personalities-hazards",
+  "title": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View",
+  "projectName": "Squirrely",
+  "generatedAt": "2026-12-10T20:50:35.315Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 71.04,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Reactive traffic personalities, taunt, smoke plume, and 1st-Squirrel camera",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway.",
+          "imageRelPath": "screenshots/01-red-alert-traffic.png",
+          "alt": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
+          "imageRelPath": "screenshots/02-taunt-and-legend.png",
+          "alt": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic.",
+          "imageRelPath": "screenshots/03-smoke-plume-active.png",
+          "alt": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic."
+        },
+        {
+          "kind": "screenshot",
+          "text": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic.",
+          "imageRelPath": "screenshots/04-first-squirrel-view.png",
+          "alt": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic."
+        }
+      ],
+      "durationMs": 71934
+    }
+  ]
+}

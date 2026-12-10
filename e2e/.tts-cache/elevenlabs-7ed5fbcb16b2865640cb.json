@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "From Pause or the Title screen, Settings exposes every tuning knob — physics, driver temperaments, and a Custom Game builder with your own lanes, speed limits, and weather.",
+  "durationMs": 10800,
+  "createdAt": "2026-12-10T20:10:07.679Z"
+}

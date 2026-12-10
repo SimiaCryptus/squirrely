@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-highway-crossing",
+  "title": "Episode 1 — Crossing the Highway & Tree Hollows",
+  "projectName": "Squirrely",
+  "generatedAt": "2026-12-10T20:09:06.188Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 53.72,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Core highway crossing, stamina, dash, and tree hollows",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Title screen introducing the six driver personalities, keyboard controls, and game modes.",
+          "imageRelPath": "screenshots/01-title-screen.png",
+          "alt": "Title screen introducing the six driver personalities, keyboard controls, and game modes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators.",
+          "imageRelPath": "screenshots/02-level-one-start.png",
+          "alt": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view.",
+          "imageRelPath": "screenshots/03-median-crossing.png",
+          "alt": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view."
+        },
+        {
+          "kind": "screenshot",
+          "text": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points.",
+          "imageRelPath": "screenshots/04-hollow-filled.png",
+          "alt": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points."
+        }
+      ],
+      "durationMs": 54035
+    }
+  ]
+}

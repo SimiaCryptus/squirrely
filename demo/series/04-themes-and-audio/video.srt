@@ -1,0 +1,20 @@
+1
+00:00:04,799 --> 00:00:13,519
+Squirrely pairs perceptual color themes with a live procedural soundtrack — so both the visual palette and the music adapt seamlessly as you play.
+
+2
+00:00:13,984 --> 00:00:25,504
+Open the Theme drawer in the bottom left to switch between seven perceptual themes. Choosing New Game flips both the HUD and the three-D sky, road, and verges into crisp daylight.
+
+3
+00:00:26,384 --> 00:00:37,744
+Switching to Synthwave bathes the highway in neon twilight, while Jungle Biome brings rich emerald verges — every driver color stays distinct and readable across every palette.
+
+4
+00:00:43,034 --> 00:00:54,234
+Next, open the Synth drawer to inspect the live Tartlet adaptive soundtrack. Its cutoff and tension parameters morph in real time with traffic density, danger, and near-miss combos.
+
+5
+00:00:55,116 --> 00:01:04,476
+You can toggle Sound on or off at any moment, and both your audio and theme preferences stay synced across Cognotik Games. Thanks for watching Squirrely!
+

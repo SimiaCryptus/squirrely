@@ -9,17 +9,36 @@ export class Spawner {
     const lv = world.level;
     this.platoonChance = lv.platoonChance ?? 0.2;
     this.densityScale = lv.modifiers?.rushHour ? 1.4 : 1;
-    this.lanes = world.road.lanes.map((lane) => ({
-      lane,
-      phase: rng() * Math.PI * 2,
-      period: 25 + 15 * rng(),
-      platoon: 0,
-    }));
+    this.lanes = world.road.lanes.map((lane, idx) => {
+      const baseRate = Math.max(0.18, (lane.density * this.densityScale * lane.speedLimit) / 1000);
+      const interval = clamp(1 / baseRate, 1.35, 4.2);
+      return {
+        lane,
+        phase: rng() * Math.PI * 2,
+        period: 25 + 15 * rng(),
+        platoon: 0,
+        interval,
+        nextSpawn: interval * ((idx * 0.37) % 1),
+      };
+    });
   }
 
   step(dt) {
     const w = this.world,
       t = w.time;
+    if (w.classic) {
+      for (const s of this.lanes) {
+        s.nextSpawn -= dt;
+        if (s.nextSpawn <= 0) {
+          if (this.trySpawn(s.lane, false, 'white')) {
+            s.nextSpawn = s.interval;
+          } else {
+            s.nextSpawn = 0.25;
+          }
+        }
+      }
+      return;
+    }
     for (const s of this.lanes) {
       const lane = s.lane;
       if (s.platoon > 0) {
@@ -56,6 +75,14 @@ export class Spawner {
     const prof = w.drivers[driverId].profile;
     const bodyType = this.rng.weighted(prof.bodyWeights);
     const body = BODY_TYPES[bodyType];
+    if (w.classic) {
+      const v0 = lane.speedLimit;
+      if (leader) {
+        const gap = ld - (leader.length + body.length) * 0.5;
+        if (gap < Math.max(8, v0 * 0.65)) return null;
+      }
+      return w.spawnVehicle({ lane, driverId, bodyType, x: entryX, v: v0, v0, v0Jit: 1 });
+    }
     const v0Ref = lane.speedLimit * prof.v0Factor * (body.speedFactor ?? 1);
     let v0 = v0Ref * (1 + prof.v0Jitter * this.rng.norm());
     v0 = Math.max(v0, lane.speedLimit * 0.6);

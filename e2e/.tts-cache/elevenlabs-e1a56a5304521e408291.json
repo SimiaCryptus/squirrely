@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Pressing Space launches a two-row dash across open asphalt. Guide your squirrel to the far verge and hop into an open tree hollow to score!",
+  "durationMs": 8640,
+  "createdAt": "2026-12-10T20:08:02.038Z"
+}

@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-audio",
+  "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
+  "projectName": "Squirrely",
+  "generatedAt": "2026-12-10T20:12:56.883Z",
+  "clockOriginEpochMs": 1796933498969,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 69280,
+    "rawVideoDurationMs": 68760
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 21,
+      "endMs": 2522,
+      "durationMs": 2501,
+      "label": "Themes & Adaptive Audio"
+    },
+    "gameplay": {
+      "startMs": 2522,
+      "endMs": 64951,
+      "durationMs": 62429,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 64951,
+      "endMs": 68837,
+      "durationMs": 3886,
+      "label": "Explore Squirrely · Reactive 3D Highway"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: ThemeCAD live 3D/HUD themes and Tartlet Synth drawer audio",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 68838,
+        "durationMs": 68903
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Themes & Adaptive Audio",
+      "startMs": 21,
+      "endMs": 2522,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Themes & Adaptive Audio",
+        "subtitle": "Switch perceptual ThemeCAD palettes across DOM and 3D WebGL, and explore the live Tartlet Synth drawer.",
+        "commands": [
+          "Theme Drawer",
+          "Synth Drawer",
+          "Sound Toggle"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2501
+    },
+    {
+      "kind": "click",
+      "label": "Start",
+      "startMs": 3757,
+      "endMs": 4546,
+      "point": {
+        "x": 438.9,
+        "y": 736.3,
+        "normX": 0.3048,
+        "normY": 0.7363
+      },
+      "box": {
+        "x": 382.2,
+        "y": 710.8,
+        "width": 113.6,
+        "height": 51,
+        "normX": 0.2654,
+        "normY": 0.7108,
+        "normWidth": 0.0789,
+        "normHeight": 0.051
+      },
+      "target": {
+        "tag": "button",
+        "text": "Start"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3090
+      },
+      "id": 2,
+      "durationMs": 789
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4799,
+      "endMs": 13519,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 1,
+        "text": "Squirrely pairs perceptual color themes with a live procedural soundtrack — so both the visual palette and the music adapt seamlessly as you play.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13984,
+      "endMs": 25504,
+      "durationMs": 11520,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the Theme drawer in the bottom left to switch between seven perceptual themes. Choosing New Game flips both the HUD and the three-D sky, road, and verges into crisp daylight.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme-drawer",
+      "startMs": 15479,
+      "endMs": 15722,
+      "point": {
+        "x": 223.1,
+        "y": 968,
+        "normX": 0.155,
+        "normY": 0.968
+      },
+      "box": {
+        "x": 188.1,
+        "y": 952,
+        "width": 70,
+        "height": 32,
+        "normX": 0.1306,
+        "normY": 0.952,
+        "normWidth": 0.0486,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme-drawer",
+        "className": "btn-subtle",
+        "text": "Theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13999
+      },
+      "id": 5,
+      "durationMs": 243
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 17301,
+      "endMs": 17481,
+      "point": {
+        "x": 272.5,
+        "y": 802.5,
+        "normX": 0.1892,
+        "normY": 0.8025
+      },
+      "box": {
+        "x": 194,
+        "y": 787,
+        "width": 157,
+        "height": 31,
+        "normX": 0.1347,
+        "normY": 0.787,
+        "normWidth": 0.109,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15757
+      },
+      "id": 6,
+      "durationMs": 180
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-new-game",
+      "startMs": 25977,
+      "endMs": 26384,
+      "data": {
+        "slug": "theme-new-game",
+        "narrative": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene.",
+        "imageRelPath": "screenshots/01-theme-new-game.png",
+        "index": 1
+      },
+      "id": 7,
+      "durationMs": 407
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26384,
+      "endMs": 37744,
+      "durationMs": 11360,
+      "data": {
+        "cueIndex": 3,
+        "text": "Switching to Synthwave bathes the highway in neon twilight, while Jungle Biome brings rich emerald verges — every driver color stays distinct and readable across every palette.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 27955,
+      "endMs": 28163,
+      "point": {
+        "x": 272.5,
+        "y": 839.5,
+        "normX": 0.1892,
+        "normY": 0.8395
+      },
+      "box": {
+        "x": 194,
+        "y": 824,
+        "width": 157,
+        "height": 31,
+        "normX": 0.1347,
+        "normY": 0.824,
+        "normWidth": 0.109,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26410
+      },
+      "id": 9,
+      "durationMs": 208
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-synthwave",
+      "startMs": 38219,
+      "endMs": 38666,
+      "data": {
+        "slug": "theme-synthwave",
+        "narrative": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome.",
+        "imageRelPath": "screenshots/02-theme-synthwave.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 447
+    },
+    {
+      "kind": "click",
+      "label": "Jungle Biome",
+      "startMs": 40160,
+      "endMs": 40355,
+      "point": {
+        "x": 272.5,
+        "y": 876.5,
+        "normX": 0.1892,
+        "normY": 0.8765
+      },
+      "box": {
+        "x": 194,
+        "y": 861,
+        "width": 157,
+        "height": 31,
+        "normX": 0.1347,
+        "normY": 0.861,
+        "normWidth": 0.109,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "Jungle Biome"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38698
+      },
+      "id": 11,
+      "durationMs": 195
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-jungle-biome",
+      "startMs": 40840,
+      "endMs": 41297,
+      "data": {
+        "slug": "theme-jungle-biome",
+        "narrative": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
+        "imageRelPath": "screenshots/03-theme-jungle-biome.png",
+        "index": 3
+      },
+      "id": 12,
+      "durationMs": 457
+    },
+    {
+      "kind": "click",
+      "label": "Main Menu",
+      "startMs": 42808,
+      "endMs": 43013,
+      "point": {
+        "x": 109.5,
+        "y": 802.5,
+        "normX": 0.076,
+        "normY": 0.8025
+      },
+      "box": {
+        "x": 31,
+        "y": 787,
+        "width": 157,
+        "height": 31,
+        "normX": 0.0215,
+        "normY": 0.787,
+        "normWidth": 0.109,
+        "normHeight": 0.031
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "text": "Main Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41333
+      },
+      "id": 13,
+      "durationMs": 205
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 43034,
+      "endMs": 54234,
+      "durationMs": 11200,
+      "data": {
+        "cueIndex": 4,
+        "text": "Next, open the Synth drawer to inspect the live Tartlet adaptive soundtrack. Its cutoff and tension parameters morph in real time with traffic density, danger, and near-miss combos.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 44645,
+      "endMs": 44857,
+      "point": {
+        "x": 148.9,
+        "y": 968,
+        "normX": 0.1034,
+        "normY": 0.968
+      },
+      "box": {
+        "x": 117.6,
+        "y": 952,
+        "width": 62.5,
+        "height": 32,
+        "normX": 0.0817,
+        "normY": 0.952,
+        "normWidth": 0.0434,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "btn-subtle",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43034
+      },
+      "id": 15,
+      "durationMs": 212
+    },
+    {
+      "kind": "screenshot",
+      "label": "tartlet-synth-drawer",
+      "startMs": 54706,
+      "endMs": 55115,
+      "data": {
+        "slug": "tartlet-synth-drawer",
+        "narrative": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors.",
+        "imageRelPath": "screenshots/04-tartlet-synth-drawer.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 409
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 55116,
+      "endMs": 64476,
+      "durationMs": 9360,
+      "data": {
+        "cueIndex": 5,
+        "text": "You can toggle Sound on or off at any moment, and both your audio and theme preferences stay synced across Cognotik Games. Thanks for watching Squirrely!",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 56655,
+      "endMs": 56876,
+      "point": {
+        "x": 62.8,
+        "y": 968,
+        "normX": 0.0436,
+        "normY": 0.968
+      },
+      "box": {
+        "x": 16,
+        "y": 952,
+        "width": 93.6,
+        "height": 32,
+        "normX": 0.0111,
+        "normY": 0.952,
+        "normWidth": 0.065,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: On"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 55116
+      },
+      "id": 18,
+      "durationMs": 221
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 58539,
+      "endMs": 58752,
+      "point": {
+        "x": 63.5,
+        "y": 968,
+        "normX": 0.0441,
+        "normY": 0.968
+      },
+      "box": {
+        "x": 16,
+        "y": 952,
+        "width": 94.9,
+        "height": 32,
+        "normX": 0.0111,
+        "normY": 0.952,
+        "normWidth": 0.0659,
+        "normHeight": 0.032
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 56896
+      },
+      "id": 19,
+      "durationMs": 213
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Squirrely · Reactive 3D Highway",
+      "startMs": 64951,
+      "endMs": 68837,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Squirrely · Reactive 3D Highway",
+        "repoUrl": "https://games.cognotik.com/games/squirrely/",
+        "installCmd": "npx serve games/squirrely",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 20,
+      "durationMs": 3886
+    }
+  ]
+}

@@ -6,10 +6,41 @@ export class Menus {
     this.intro = Array.from(this.el.querySelectorAll('p')).map((p) => p.innerHTML);
   }
 
-  show({ title, lines = [], buttons = [] }) {
+  show({ title, lines = [], buttons = [], modeToggle = null }) {
     this.el.innerHTML = '';
     this.h1.textContent = title;
     this.el.appendChild(this.h1);
+    if (modeToggle) {
+      const group = document.createElement('div');
+      group.id = 'mode-toggle';
+      group.className = 'mode-toggle';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', 'Game mode');
+      for (const opt of [
+        { id: 'btn-mode-signature', label: 'Signature', classic: false },
+        { id: 'btn-mode-classic', label: 'Classic', classic: true },
+      ]) {
+        const btn = document.createElement('button');
+        btn.id = opt.id;
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(Boolean(modeToggle.classic) === opt.classic));
+        btn.dataset.classic = String(opt.classic);
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+          btn.blur();
+          modeToggle.onChange(opt.classic);
+        });
+        group.appendChild(btn);
+      }
+      this.el.appendChild(group);
+      if (modeToggle.caption) {
+        const cap = document.createElement('div');
+        cap.className = 'mode-caption';
+        cap.textContent = modeToggle.caption;
+        this.el.appendChild(cap);
+      }
+    }
     for (const l of lines) {
       const p = document.createElement('p');
       p.innerHTML = l;
@@ -20,17 +51,22 @@ export class Menus {
     row.style.gap = '12px';
     row.style.flexWrap = 'wrap';
     row.style.justifyContent = 'center';
+    let primaryBtn = null;
     for (const b of buttons) {
       const btn = document.createElement('button');
+      btn.type = 'button';
+      if (b.id) btn.id = b.id;
       btn.textContent = b.label;
       btn.addEventListener('click', () => {
         btn.blur();
         b.onClick();
       });
       row.appendChild(btn);
+      if (!primaryBtn) primaryBtn = btn;
     }
     this.el.appendChild(row);
     this.el.classList.remove('hidden');
+    if (primaryBtn) primaryBtn.focus({ preventScroll: true });
   }
 
   hide() {

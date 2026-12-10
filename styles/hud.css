@@ -10,7 +10,7 @@
 }
 .hud-tl {
   top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
-  left: max(16px, var(--cognotik-safe-left, 0px));
+  left: max(16px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
   display: flex;
   gap: 14px;
   align-items: baseline;
@@ -68,6 +68,21 @@
   border: 1px solid color-mix(in oklab, var(--color-border) 40%, transparent);
   padding: 8px 14px;
   border-radius: 10px;
+}
+.classic-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-brand) 22%, var(--color-surface-2));
+  border: 1px solid color-mix(in oklab, var(--color-brand) 65%, transparent);
+  color: var(--color-brand);
+}
+.classic-badge[hidden] {
+  display: none;
 }
 #timer {
   font-size: 30px;
@@ -238,9 +253,11 @@
   max-height: 62vh;
   max-height: 62dvh;
   overflow: auto;
+  touch-action: pan-y;
 }
 .theme-drawer {
   width: min(320px, calc(100vw - 32px));
+  touch-action: pan-y;
 }
 .audio-drawer[hidden],
 .theme-drawer[hidden] {
@@ -310,6 +327,64 @@ tartlet-player {
   --tt-error: var(--color-danger);
   --tt-warning: var(--color-warning);
   --tt-info: var(--color-accent);
+}
+@media (max-width: 640px) {
+  .hud-tl {
+    gap: 8px;
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 130px);
+  }
+  #score {
+    font-size: 20px;
+  }
+  #mult,
+  #lives,
+  #mouth {
+    font-size: 14px;
+  }
+  #stamina {
+    width: 56px;
+  }
+  .hud-tr {
+    padding: 6px 10px;
+  }
+  #timer {
+    font-size: 22px;
+  }
+  #level {
+    font-size: 11px;
+  }
+  .hud-br {
+    display: none;
+  }
+  .card {
+    min-width: 0;
+    width: calc(100vw - 32px);
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+  .hint {
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+    font-size: 12px;
+  }
+  .audio-controls {
+    gap: 6px;
+  }
+  .btn-subtle {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  .btn-subtle,
+  .theme-chip {
+    min-height: 44px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #timer.low,

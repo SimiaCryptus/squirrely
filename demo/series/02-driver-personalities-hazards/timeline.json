@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-driver-personalities-hazards",
+  "title": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View",
+  "projectName": "Squirrely",
+  "generatedAt": "2026-12-10T20:50:35.310Z",
+  "clockOriginEpochMs": 1796935748498,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 71040,
+    "rawVideoDurationMs": 70520
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 13,
+      "endMs": 2556,
+      "durationMs": 2543,
+      "label": "Reactive Traffic & Tactics"
+    },
+    "gameplay": {
+      "startMs": 2556,
+      "endMs": 67930,
+      "durationMs": 65374,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 67930,
+      "endMs": 71884,
+      "durationMs": 3954,
+      "label": "Explore Squirrely · Reactive 3D Highway"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Reactive traffic personalities, taunt, smoke plume, and 1st-Squirrel camera",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 71886,
+        "durationMs": 71934
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Reactive Traffic & Tactics",
+      "startMs": 13,
+      "endMs": 2556,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7719,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Reactive Traffic & Tactics",
+        "subtitle": "Read six AI driver personalities, taunt traffic, deploy smoke plumes, and flip to 1st-Squirrel view.",
+        "commands": [
+          "T Taunt",
+          "E Smoke Bomb",
+          "V 1st-Squirrel"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2543
+    },
+    {
+      "kind": "click",
+      "label": "start",
+      "startMs": 3872,
+      "endMs": 4235,
+      "point": {
+        "x": 451.2,
+        "y": 776.3,
+        "normX": 0.3133,
+        "normY": 0.7763
+      },
+      "box": {
+        "x": 398.4,
+        "y": 752.8,
+        "width": 105.6,
+        "height": 47,
+        "normX": 0.2767,
+        "normY": 0.7528,
+        "normWidth": 0.0733,
+        "normHeight": 0.047
+      },
+      "target": {
+        "tag": "button",
+        "id": "start",
+        "text": "Start"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3167
+      },
+      "id": 2,
+      "durationMs": 363
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4363,
+      "endMs": 16203,
+      "durationMs": 11840,
+      "data": {
+        "cueIndex": 1,
+        "text": "By Level Six, Red Alert, all six driver temperaments share the highway — from steady White commuters to panicked Yellow, raging Green, swerving Blue, and hunting Red.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "red-alert-traffic",
+      "startMs": 16721,
+      "endMs": 19254,
+      "data": {
+        "slug": "red-alert-traffic",
+        "narrative": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway.",
+        "imageRelPath": "screenshots/01-red-alert-traffic.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 2533
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 19257,
+      "endMs": 30617,
+      "durationMs": 11360,
+      "data": {
+        "cueIndex": 2,
+        "text": "Watch the live driver legend in the bottom right light up as each color enters view. Pressing T lets you taunt nearby drivers, rattling Yellow and Green while boosting your score multiplier.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 22659,
+      "endMs": 22973,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 6,
+      "durationMs": 314
+    },
+    {
+      "kind": "key",
+      "label": "KeyT",
+      "startMs": 23276,
+      "endMs": 23931,
+      "data": {
+        "key": "KeyT"
+      },
+      "id": 7,
+      "durationMs": 655
+    },
+    {
+      "kind": "screenshot",
+      "label": "taunt-and-legend",
+      "startMs": 31122,
+      "endMs": 33883,
+      "data": {
+        "slug": "taunt-and-legend",
+        "narrative": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
+        "imageRelPath": "screenshots/02-taunt-and-legend.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 2761
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 33884,
+      "endMs": 43644,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 3,
+        "text": "Acorns lying on the asphalt refill stamina and boost your multiplier, while smoke bombs can be carried and dropped with E to throw up a plume that halts approaching traffic.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "key",
+      "label": "KeyE",
+      "startMs": 34329,
+      "endMs": 35305,
+      "data": {
+        "key": "KeyE"
+      },
+      "id": 10,
+      "durationMs": 976
+    },
+    {
+      "kind": "screenshot",
+      "label": "smoke-plume-active",
+      "startMs": 44154,
+      "endMs": 46682,
+      "data": {
+        "slug": "smoke-plume-active",
+        "narrative": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic.",
+        "imageRelPath": "screenshots/03-smoke-plume-active.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 2528
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 46683,
+      "endMs": 55723,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 4,
+        "text": "Want an adrenaline rush? Tap V at any time to drop into First-Squirrel view right down at bumper height, reading headlights and swerves face to face.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 46683,
+      "endMs": 47636,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 13,
+      "durationMs": 953
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-squirrel-view",
+      "startMs": 56233,
+      "endMs": 58546,
+      "data": {
+        "slug": "first-squirrel-view",
+        "narrative": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic.",
+        "imageRelPath": "screenshots/04-first-squirrel-view.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 2313
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 58546,
+      "endMs": 58903,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 15,
+      "durationMs": 357
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 58940,
+      "endMs": 67420,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 5,
+        "text": "Reading driver intentions — and knowing when to taunt, crouch, or pop smoke — turns chaotic highway traffic into a tactical playground.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Squirrely · Reactive 3D Highway",
+      "startMs": 67930,
+      "endMs": 71884,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Squirrely · Reactive 3D Highway",
+        "repoUrl": "https://games.cognotik.com/games/squirrely/",
+        "installCmd": "npx serve games/squirrely",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 17,
+      "durationMs": 3954
+    }
+  ]
+}

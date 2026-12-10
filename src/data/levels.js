@@ -316,3 +316,33 @@ export function customLevel(c, n = 1) {
     modifiers,
   };
 }
+
+/**
+ * Classic Frogger-Style Crossing adapter:
+ * Guarantees safe medians, disables weather/night modifiers and erratic driver AI personalities,
+ * and flags constant-speed predictable traffic lanes.
+ */
+export function toClassicLevel(level) {
+  const rows = level.rows.map((r) => {
+    if (r.type === 'curb') return { type: 'median' };
+    if (r.type === 'lane') {
+      return {
+        type: 'lane',
+        dir: r.dir,
+        speedLimit: r.speedLimit,
+        density: r.density,
+        anchor: true,
+      };
+    }
+    return { ...r };
+  });
+  return {
+    ...level,
+    id: `classic-${level.id}`,
+    platoonChance: 0,
+    classic: true,
+    modifiers: {},
+    rows,
+    mix: { white: 1 },
+  };
+}

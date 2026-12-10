@@ -20,12 +20,26 @@ const KEYS = {
 };
 const EDGE = ['up', 'down', 'left', 'right', 'dash', 'taunt', 'drop'];
 
+function isEditableTarget(target) {
+  if (!target || typeof target !== 'object') return false;
+  const tag = target.tagName;
+  return (
+    tag === 'INPUT' ||
+    tag === 'SELECT' ||
+    tag === 'TEXTAREA' ||
+    Boolean(target.isContentEditable)
+  );
+}
+
 /** Keyboard / gamepad / touch → PlayerIntent, sampled once per sim step (SPEC §17.3). Hops are edge-triggered. */
 export class Input {
-  constructor(canvas, { onPause, onDebug, onView } = {}) {
+  constructor(canvas, { onPause, onEscape, onHelp, onDebug, onView, isGameplayActive } = {}) {
     this.onPause = onPause;
+    this.onEscape = onEscape;
+    this.onHelp = onHelp;
     this.onDebug = onDebug;
     this.onView = onView;
+    this.isGameplayActive = isGameplayActive;
     this.held = new Set();
     this.pressed = new Set();
     this.touchCrouch = false;
@@ -43,6 +57,32 @@ export class Input {
     };
 
     window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const inEditable = isEditableTarget(e.target);
+
+      if (e.key === 'Escape' || e.code === 'Escape') {
+        if (inEditable) {
+          e.target.blur?.();
+        }
+        e.preventDefault();
+        if (!e.repeat) {
+          if (this.onEscape) this.onEscape();
+          else this.onPause?.();
+        }
+        return;
+      }
+
+      if (inEditable) return;
+
+      if (e.key === '?') {
+        e.preventDefault();
+        if (!e.repeat) this.onHelp?.();
+        return;
+      }
+
+      // Let focused buttons/controls handle Space / Enter when menus or modals are open
+      if (this.isGameplayActive && !this.isGameplayActive()) return;
+
       const a = KEYS[e.code];
       if (!a) return;
       e.preventDefault();

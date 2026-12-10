@@ -72,7 +72,7 @@ export class Items {
     const lane = this.rng.pick(lanes);
     const n = Math.floor(tn.itemXRange / tn.lateralHop);
     const x = (this.rng.int(2 * n + 1) - n) * tn.lateralHop; // on the squirrel's lateral grid
-    const kind = this.rng() < tn.smokeChance ? 'smoke' : 'acorn';
+    const kind = !w.classic && this.rng() < tn.smokeChance ? 'smoke' : 'acorn';
     for (const it of this.list)
       if (Math.abs(it.x - x) < 1 && Math.abs(it.z - lane.zCenter) < 1) return;
     const it = {

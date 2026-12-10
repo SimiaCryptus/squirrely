@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Next, open the Synth drawer to inspect the live Tartlet adaptive soundtrack. Its cutoff and tension parameters morph in real time with traffic density, danger, and near-miss combos.",
+  "durationMs": 11200,
+  "createdAt": "2026-12-10T20:11:35.922Z"
+}

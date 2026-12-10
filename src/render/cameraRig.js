@@ -14,6 +14,8 @@ export class CameraRig {
     this.h = 30;
     this.d = 20;
     this.lookZ = -10;
+    this.classicH = 38;
+    this.classicLookZ = -10;
     this.yaw = 0;
     this.eye = 0.4;
     this.shakeT = 0;
@@ -35,6 +37,9 @@ export class CameraRig {
     this.h = D * Math.sin(th);
     this.d = D * Math.cos(th);
     this.lookZ = road.zMax + 5 - this.d + this.h / Math.tan(th + ph);
+    // Locked straight-down 2D Frogger view framing the entire crossing cleanly
+    this.classicLookZ = (road.zMin + road.zMax) * 0.5;
+    this.classicH = (road.depth * 0.5 + 5.5) / Math.tan(ph);
   }
 
   snap(x, facing = 0) {
@@ -43,7 +48,9 @@ export class CameraRig {
   }
 
   shake(amount) {
-    if (!this.shakeEnabled) return;
+    if (!this.shakeEnabled || this.mode === 'classic') return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+      return;
     this.shakeA = Math.min(1, this.shakeA + amount);
     this.shakeT = 0.4;
   }
@@ -61,6 +68,13 @@ export class CameraRig {
 
   update(player, alpha, dt) {
     this.shakeStep(dt);
+    if (this.mode === 'classic') {
+      this.camX = 0;
+      this.lookZ = this.classicLookZ;
+      this.camera.position.set(0, this.classicH, this.classicLookZ + 0.05);
+      this.camera.lookAt(0, 0, this.classicLookZ);
+      return;
+    }
     if (this.mode === 'first') return this.updateFirst(player, alpha, dt);
     this.camX += (player.x - this.camX) * (1 - Math.exp(-dt / this.cfg.followTime));
     this.camera.position.set(this.camX + this.sx, this.h + this.sy, this.lookZ + this.d);

@@ -1,7 +1,7 @@
 // Bootstrap: settings → config → sim → render → loop (SPEC §4). This is the only file allowed to be impure and glue everything.
 import { TUNING } from './data/tuning.js';
 import { DRIVERS, DRIVER_RULES } from './data/drivers.js';
-import { LEVELS, endlessLevel, customLevel } from './data/levels.js';
+import { LEVELS, endlessLevel, customLevel, toClassicLevel } from './data/levels.js';
 import { validateAll, validateLevel } from './core/config.js';
 import { Settings, CUSTOM_DEFAULTS, deepClone } from './core/settings.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
@@ -85,10 +85,22 @@ class Game {
           parse: parsers.bool,
           serialize: (v) => (v ? '1' : null),
         },
+        classic: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
       },
     });
     const rawParams = new URLSearchParams(window.location.search);
     const initialUrl = this.urlSettings.read();
+    this.classicMode = Boolean(
+      initialUrl.classic || rawParams.get('mode') === 'classic'
+    );
+    this.autoStart =
+      rawParams.get('autostart') === '1' ||
+      rawParams.get('autostart') === 'true' ||
+      rawParams.has('room');
     if (rawParams.has('view')) {
       this.settings.set('graphics.firstPerson', initialUrl.view === 'fp');
     }
@@ -140,12 +152,27 @@ class Game {
     });
     this.audio.loadSoundtrack('./audio/soundtrack.tartlet');
     this._bindAudioControls(canvas);
+    this.helpPausedGame = false;
+    this._bindHelpModal();
     this.input = new Input(canvas, {
       onPause: () => this.togglePause(),
+      onEscape: () => this.handleEscape(),
+      onHelp: () => this.toggleHelp(),
       onDebug: () => {
         this.hud.debug = !this.hud.debug;
       },
-      onView: () => this.setFirstPerson(!this.graphics.firstPerson),
+      onView: () => {
+        if (!this.classicMode) this.setFirstPerson(!this.graphics.firstPerson);
+      },
+      isGameplayActive: () =>
+        Boolean(
+          this.world &&
+            this.world.status === 'playing' &&
+            !this.paused &&
+            !this.menus.visible &&
+            !this.settingsMenu.visible &&
+            !this._isHelpOpen()
+        ),
     });
     this.loop = createLoop({
       dt: TUNING.dt,
@@ -158,6 +185,7 @@ class Game {
     this.paused = false;
     this.lastPlayerState = 'idle';
     this.best = Number(localStorage.getItem('squirrely.best')) || 0;
+    this.classicBest = Number(localStorage.getItem('squirrely.classic.best')) || 0;
     this.baseSeed =
       this.explicitSeed != null
         ? this.explicitSeed
@@ -167,6 +195,12 @@ class Game {
       if (next.seed != null) {
         this.explicitSeed = next.seed;
         this.baseSeed = next.seed;
+      }
+      const nextClassic = Boolean(
+        next.classic || new URLSearchParams(window.location.search).get('mode') === 'classic'
+      );
+      if (nextClassic !== this.classicMode) {
+        this.setClassicMode(nextClassic, { syncUrl: false });
       }
       const fp = next.view === 'fp';
       if (fp !== this.graphics.firstPerson) {
@@ -179,7 +213,11 @@ class Game {
       if (document.hidden && this.world && !this.paused && this.world.status === 'playing')
         this.togglePause();
     });
-    if (this.applySettings()) this.showTitle();
+    this.hud.setClassicBadge(this.classicMode);
+    if (this.applySettings()) {
+      if (this.autoStart) this.start(this.startLevelIndex, {});
+      else this.showTitle();
+    }
     window.__game = {
       game: this,
       audio: this.audio,
@@ -258,6 +296,7 @@ class Game {
       seed: this.explicitSeed,
       view: this.graphics.firstPerson ? 'fp' : 'top',
       mode: isCustom ? 'custom' : 'campaign',
+      classic: this.classicMode,
       lanes: c.lanesEach,
       speed: c.baseSpeed,
       density: c.density,
@@ -266,6 +305,109 @@ class Game {
       winter: Boolean(c.winter),
       rush: Boolean(c.rushHour),
     });
+  }
+
+  _bindHelpModal() {
+    const btn = document.getElementById('btn-help');
+    const modal = document.getElementById('help-modal');
+    const closeBtn = document.getElementById('btn-help-close');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        btn.blur();
+        this.toggleHelp();
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        closeBtn.blur();
+        this.closeHelp();
+      });
+    }
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) this.closeHelp();
+      });
+    }
+  }
+
+  _isHelpOpen() {
+    const modal = document.getElementById('help-modal');
+    return Boolean(modal && !modal.hidden);
+  }
+
+  toggleHelp() {
+    if (this._isHelpOpen()) this.closeHelp();
+    else this.openHelp();
+  }
+
+  openHelp() {
+    const modal = document.getElementById('help-modal');
+    const btn = document.getElementById('btn-help');
+    if (!modal) return;
+    this._closeDrawers();
+    if (this.world && this.world.status === 'playing' && !this.paused) {
+      this.paused = true;
+      this.helpPausedGame = true;
+    } else {
+      this.helpPausedGame = false;
+    }
+    modal.hidden = false;
+    btn?.setAttribute('aria-expanded', 'true');
+    document.getElementById('btn-help-close')?.focus({ preventScroll: true });
+  }
+
+  closeHelp() {
+    const modal = document.getElementById('help-modal');
+    const btn = document.getElementById('btn-help');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    btn?.setAttribute('aria-expanded', 'false');
+    if (this.helpPausedGame && this.world && this.world.status === 'playing') {
+      this.paused = false;
+    }
+    this.helpPausedGame = false;
+  }
+
+  _closeDrawers() {
+    let closed = false;
+    const themeDrawer = document.getElementById('theme-drawer');
+    const themeBtn = document.getElementById('btn-theme-drawer');
+    const audioDrawer = document.getElementById('audio-drawer');
+    const audioBtn = document.getElementById('btn-audio-drawer');
+    if (themeDrawer && !themeDrawer.hidden) {
+      themeDrawer.hidden = true;
+      themeBtn?.setAttribute('aria-expanded', 'false');
+      closed = true;
+    }
+    if (audioDrawer && !audioDrawer.hidden) {
+      audioDrawer.hidden = true;
+      audioBtn?.setAttribute('aria-expanded', 'false');
+      closed = true;
+    }
+    return closed;
+  }
+
+  handleEscape() {
+    if (this._isHelpOpen()) {
+      this.closeHelp();
+      return;
+    }
+    if (this._closeDrawers()) return;
+    if (this.settingsMenu.visible) {
+      this.settingsMenu.hide();
+      if (this.applySettings()) this.settingsBack();
+      return;
+    }
+    this.togglePause();
+  }
+
+  setClassicMode(on, { syncUrl = true } = {}) {
+    this.classicMode = Boolean(on);
+    this.hud.setClassicBadge(this.classicMode);
+    if (syncUrl) this._syncUrl();
+    if (!this.world && this.menus.visible) {
+      this.showTitle();
+    }
   }
 
   _bindAudioControls(canvas) {
@@ -343,8 +485,12 @@ class Game {
   }
 
   levelFor(index) {
-    if (this.custom) return customLevel(this.custom, index + 1);
-    return index < LEVELS.length ? LEVELS[index] : endlessLevel(index - LEVELS.length + 1);
+    const base = this.custom
+      ? customLevel(this.custom, index + 1)
+      : index < LEVELS.length
+        ? LEVELS[index]
+        : endlessLevel(index - LEVELS.length + 1);
+    return this.classicMode ? toClassicLevel(base) : base;
   }
 
   showTitle() {
@@ -352,25 +498,48 @@ class Game {
     this.paused = false;
     this.world = null;
     const startAt = this.startLevelIndex;
+    this.hud.setClassicBadge(this.classicMode);
     this._syncUrl();
-    const lines = [...this.menus.intro];
-    if (this.best > 0) lines.push(`Best score: <b>${this.best}</b>`);
+    const lines = this.classicMode
+      ? [
+          'Classic Frogger-Style Crossing: locked top-down 2D lane view with predictable constant-speed traffic and classic safe medians.',
+          '<kbd>Arrows</kbd>/<kbd>WASD</kbd> hop · <kbd>Space</kbd> dash (2 rows) · <kbd>Esc</kbd> pause · <kbd>?</kbd> help',
+        ]
+      : [...this.menus.intro];
+    const activeBest = this.classicMode ? this.classicBest : this.best;
+    if (activeBest > 0) {
+      lines.push(
+        this.classicMode
+          ? `Best Classic score: <b>${activeBest}</b>`
+          : `Best score: <b>${activeBest}</b>`
+      );
+    }
     if (this.settings.modified) lines.push('<i>Custom settings are active.</i>');
+    const buttons = [{ id: 'start', label: 'Start', onClick: () => this.start(startAt, {}) }];
+    if (!this.classicMode) {
+      buttons.push({
+        label: '1st‑Squirrel',
+        onClick: () => {
+          this.setFirstPerson(true);
+          this.start(startAt, {});
+        },
+      });
+    }
+    buttons.push(
+      { label: 'Custom game', onClick: () => this.startCustom() },
+      { label: 'Settings', onClick: () => this.showSettings(() => this.showTitle()) }
+    );
     this.menus.show({
       title: 'Squirrely',
       lines,
-      buttons: [
-        { label: 'Start', onClick: () => this.start(startAt, {}) },
-        {
-          label: '1st‑Squirrel',
-          onClick: () => {
-            this.setFirstPerson(true);
-            this.start(startAt, {});
-          },
-        },
-        { label: 'Custom game', onClick: () => this.startCustom() },
-        { label: 'Settings', onClick: () => this.showSettings(() => this.showTitle()) },
-      ],
+      modeToggle: {
+        classic: this.classicMode,
+        caption: this.classicMode
+          ? 'Locked top-down 2D lanes · constant-speed traffic · safe medians'
+          : 'Reactive 3D highway · 6 AI driver personalities · smoke bombs',
+        onChange: (classic) => this.setClassicMode(classic),
+      },
+      buttons,
     });
   }
 
@@ -472,13 +641,17 @@ class Game {
   }
 
   showPauseMenu() {
-    const dossier = Object.keys(DRIVERS).map((id) => {
-      const p = DRIVERS[id];
-      return `<b class="drv-${id}">${p.icon} ${p.label}</b> — ${DRIVER_RULES[id]}`;
-    });
+    const lines = this.classicMode
+      ? [
+          '<b>Classic Mode</b> — Locked top-down 2D lane view with predictable constant-speed traffic and classic safe medians.',
+        ]
+      : Object.keys(DRIVERS).map((id) => {
+          const p = DRIVERS[id];
+          return `<b class="drv-${id}">${p.icon} ${p.label}</b> — ${DRIVER_RULES[id]}`;
+        });
     this.menus.show({
       title: 'Paused',
-      lines: dossier,
+      lines,
       buttons: [
         { label: 'Resume', onClick: () => this.togglePause() },
         { label: 'Settings', onClick: () => this.showSettings(() => this.showPauseMenu()) },
@@ -488,6 +661,13 @@ class Game {
   }
 
   saveBest(score) {
+    if (this.classicMode) {
+      if (score > this.classicBest) {
+        this.classicBest = score;
+        localStorage.setItem('squirrely.classic.best', String(score));
+      }
+      return;
+    }
     if (score > this.best) {
       this.best = score;
       localStorage.setItem('squirrely.best', String(score));
@@ -512,10 +692,11 @@ class Game {
   onGameOver() {
     const score = this.world.scoring.score;
     this.saveBest(score);
+    const activeBest = this.classicMode ? this.classicBest : this.best;
     this.menus.show({
       title: 'Squashed.',
       lines: [
-        `Score <b>${score}</b> · Best <b>${this.best}</b>`,
+        `Score <b>${score}</b> · ${this.classicMode ? 'Best Classic' : 'Best'} <b>${activeBest}</b>`,
         `Reached level ${this.levelIndex + 1}: ${this.world.level.name}`,
       ],
       buttons: [

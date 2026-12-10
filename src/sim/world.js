@@ -29,6 +29,7 @@ export const EMPTY_INTENT = Object.freeze({
 export class World {
   constructor({ level, drivers, tuning, seed = 1, events, carry = {} }) {
     this.level = level;
+    this.classic = Boolean(level.classic);
     this.drivers = drivers;
     this.tuning = tuning;
     this.events = events;
@@ -104,6 +105,17 @@ export class World {
   }
 
   drive(v, dt) {
+    if (this.classic) {
+      // Classic Frogger-style traffic: predictable constant speed per lane, no swerves or AI personalities
+      v.eff = this.drivers[v.driverId].profile;
+      v.v = v.v0;
+      v.aCmd = 0;
+      v.a = 0;
+      v.signals.brake = false;
+      v.signals.indicator = 0;
+      v.signals.headlightFlash = 0;
+      return;
+    }
     const drv = this.drivers[v.driverId],
       tn = this.tuning;
     let eff = drv.params ? drv.params(v, dt, this.ctx) : drv.profile;
@@ -356,13 +368,15 @@ export class World {
 
   applyTaunt() {
     this.tauntTimer = 1.0;
-    const p = this.player;
-    for (const v of this.vehicles) {
-      const dx = v.x - p.x,
-        dz = v.z - p.z;
-      if (dx * dx + dz * dz > 400) continue;
-      if (v.driverId === 'yellow') v.panic = Math.min(1, v.panic + 0.35);
-      if (v.driverId === 'green') v.rage = Math.min(1, v.rage + 0.2);
+    if (!this.classic) {
+      const p = this.player;
+      for (const v of this.vehicles) {
+        const dx = v.x - p.x,
+          dz = v.z - p.z;
+        if (dx * dx + dz * dz > 400) continue;
+        if (v.driverId === 'yellow') v.panic = Math.min(1, v.panic + 0.35);
+        if (v.driverId === 'green') v.rage = Math.min(1, v.rage + 0.2);
+      }
     }
     this.scoring.taunt();
     this.events.emit('taunt', {});

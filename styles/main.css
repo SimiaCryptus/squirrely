@@ -42,10 +42,15 @@ canvas#game {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  touch-action: pan-y;
   background: color-mix(in oklab, var(--color-canvas) 88%, transparent);
   text-align: center;
-  padding: max(24px, var(--cognotik-safe-top, 0px)) 24px 24px;
+  padding: max(24px, var(--cognotik-safe-top, 0px), env(safe-area-inset-top, 0px))
+    max(24px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px))
+    max(24px, env(safe-area-inset-left, 0px));
   z-index: 20;
 }
 .overlay.hidden {
@@ -64,21 +69,60 @@ canvas#game {
 }
 .overlay button {
   font-size: 20px;
-  padding: 12px 34px;
+  min-height: 44px;
+  padding: 10px 30px;
   border: 0;
   border-radius: 8px;
   background: var(--color-brand);
   color: var(--color-on-accent);
   cursor: pointer;
-  margin-top: 16px;
+  margin-top: 12px;
   font-weight: 600;
 }
 .overlay button:hover {
   background: var(--color-brand-hover);
 }
+.mode-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 8px 0 4px;
+  border-radius: 10px;
+  background: var(--color-surface-1);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+}
+.overlay .mode-toggle button {
+  margin-top: 0;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.overlay .mode-toggle button:hover {
+  background: color-mix(in oklab, var(--color-surface-2) 85%, transparent);
+  color: var(--color-text);
+}
+.overlay .mode-toggle button[aria-checked='true'] {
+  background: var(--color-brand);
+  color: var(--color-on-accent);
+}
+.mode-caption {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 4px 0 4px;
+}
 button:focus-visible,
 summary:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
@@ -190,4 +234,114 @@ kbd {
   flex-wrap: wrap;
   justify-content: center;
   margin-top: 12px;
+}
+.help-modal {
+  position: fixed;
+  inset: 0;
+  top: var(--cognotik-bar-height, 0px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in oklab, var(--color-canvas) 76%, transparent);
+  backdrop-filter: blur(6px);
+  touch-action: pan-y;
+}
+.help-modal[hidden] {
+  display: none;
+}
+.help-card {
+  width: min(520px, 100%);
+  max-height: min(82dvh, 680px);
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: var(--color-surface-1);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 42px color-mix(in oklab, var(--color-canvas) 70%, transparent);
+  text-align: left;
+}
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.help-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--color-brand);
+}
+.help-close {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+}
+.help-body h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin: 14px 0 8px;
+}
+.help-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.help-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-border) 25%, transparent);
+}
+.help-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+@media (max-width: 640px) {
+  .overlay h1 {
+    font-size: 40px;
+  }
+  .overlay p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .overlay button {
+    font-size: 16px;
+    padding: 10px 20px;
+    min-height: 44px;
+  }
+  .overlay .mode-toggle button {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .settings h1 {
+    font-size: 28px;
+  }
+}
+@media (pointer: coarse) {
+  .overlay button,
+  .overlay .mode-toggle button,
+  .settings button,
+  .help-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay .mode-toggle button {
+    transition: none;
+  }
 }

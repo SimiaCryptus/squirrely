@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Squirrely — a three-D highway crossing game where every vehicle is driven by an AI personality, not a fixed rail pattern.",
+  "durationMs": 8320,
+  "createdAt": "2026-12-10T20:07:52.604Z"
+}

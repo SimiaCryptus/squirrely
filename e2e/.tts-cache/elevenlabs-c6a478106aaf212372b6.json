@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Level Twelve, Black Ice, turns the asphalt into a slick winter highway where braking distances stretch and nobody stops in time.",
+  "durationMs": 8880,
+  "createdAt": "2026-12-10T20:10:01.938Z"
+}
