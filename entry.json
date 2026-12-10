@@ -5,6 +5,7 @@
     "href": "index.html",
     "readme": "README.md",
     "video": "/videos/demo_squirrely.mp4",
+    "thumbnail": "logo.svg",
     "order": 10,
     "section": "games",
     "icon": "SQ",

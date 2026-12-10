@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#151d2e" stroke="#3c4f73" stroke-width="2.5"/>
+  <!-- Highway dashed road stripe -->
+  <line x1="10" y1="53" x2="54" y2="53" stroke="#f0b429" stroke-width="4.5" stroke-dasharray="11 8" stroke-linecap="round"/>
+  <!-- Bold leaping squirrel silhouette -->
+  <path d="M 22 46 C 10 46 5 33 10 21 C 14 11 25 11 27 20 C 28 25 23 28 20 25 C 17 22 19 18 22 19 C 18 16 14 22 16 29 C 18 35 23 35 25 33 C 26 24 32 18 39 18 L 41 10 L 47 18 C 52 20 53 26 50 31 C 47 35 44 35 43 38 C 42 43 36 46 22 46 Z" fill="#f28430"/>
+  <!-- Bright eye -->
+  <circle cx="44" cy="24" r="2.6" fill="#140c06"/>
+  <!-- Golden acorn -->
+  <circle cx="50" cy="40" r="6" fill="#ffe066"/>
+  <path d="M 44 37 C 44 31 56 31 56 37 Z" fill="#ad6d34"/>
+</svg>
