@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "/videos/demo_squirrely.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png",
+        "demo/series/02-driver-personalities-hazards/screenshots/03-smoke-plume-active.png",
+        "demo/series/02-driver-personalities-hazards/screenshots/04-first-squirrel-view.png",
+        "demo/series/03-levels-settings-pause/screenshots/01-night-shift.png",
+        "demo/series/03-levels-settings-pause/screenshots/02-black-ice.png",
+        "demo/series/04-themes-and-audio/screenshots/02-theme-synthwave.png"
+    ],
+    "display": "catalog-display.js",
     "order": 10,
     "section": "games",
     "icon": "SQ",
