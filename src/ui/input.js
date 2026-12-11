@@ -24,10 +24,7 @@ function isEditableTarget(target) {
   if (!target || typeof target !== 'object') return false;
   const tag = target.tagName;
   return (
-    tag === 'INPUT' ||
-    tag === 'SELECT' ||
-    tag === 'TEXTAREA' ||
-    Boolean(target.isContentEditable)
+    tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || Boolean(target.isContentEditable)
   );
 }
 

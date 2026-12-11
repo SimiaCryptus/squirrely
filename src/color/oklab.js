@@ -120,7 +120,8 @@ export function oklabHue(c) {
 
 function linearToSrgbByte(x) {
   const clamped = x <= 0 ? 0 : x >= 1 ? 1 : x;
-  const encoded = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+  const encoded =
+    clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
   return Math.round(encoded * 255);
 }
 

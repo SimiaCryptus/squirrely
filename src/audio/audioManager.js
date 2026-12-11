@@ -181,11 +181,15 @@ export class AudioManager {
 
     const timerUrgency = world.timer < 12 ? Math.max(0, (12 - world.timer) / 12) * 0.5 : 0;
     const staminaUrgency = p.stamina < 0.25 ? (1 - p.stamina / 0.25) * 0.18 : 0;
-    const danger = Math.min(1, (redLocked ? 0.55 : 0) + timerUrgency + staminaUrgency + closeThreat);
+    const danger = Math.min(
+      1,
+      (redLocked ? 0.55 : 0) + timerUrgency + staminaUrgency + closeThreat
+    );
 
     const hasSmoke = (world.items?.smokes?.length ?? 0) > 0;
     const mods = world.modifiers || {};
-    const weatherBoost = (mods.night ? 0.18 : 0) + (mods.rain ? 0.18 : 0) + (mods.winter ? 0.14 : 0);
+    const weatherBoost =
+      (mods.night ? 0.18 : 0) + (mods.rain ? 0.18 : 0) + (mods.winter ? 0.14 : 0);
     const ambientBoost = Math.min(1, (hasSmoke ? 0.55 : 0) + weatherBoost);
 
     const slowMo = paused || world.slowMoTimer > 0;
@@ -200,13 +204,7 @@ export class AudioManager {
    */
   update(
     dt,
-    {
-      combo = 0,
-      danger = 0,
-      slowMo = false,
-      ambientBoost = 0,
-      discreteStateKey = '',
-    } = {}
+    { combo = 0, danger = 0, slowMo = false, ambientBoost = 0, discreteStateKey = '' } = {}
   ) {
     if (!this.unlocked || this.muted) return;
 
@@ -222,13 +220,9 @@ export class AudioManager {
     this._paramAccum = 0;
     this._urgentDirty = false;
 
-    const targetCutoff = slowMo
-      ? 680
-      : Math.min(4100, 1150 + combo * 220 + danger * 900);
+    const targetCutoff = slowMo ? 680 : Math.min(4100, 1150 + combo * 220 + danger * 900);
     const targetEnergy = Math.min(0.92, 0.34 + combo * 0.05 + danger * 0.24);
-    const targetSpace = slowMo
-      ? 0.72
-      : Math.min(0.75, 0.24 + ambientBoost * 0.38);
+    const targetSpace = slowMo ? 0.72 : Math.min(0.75, 0.24 + ambientBoost * 0.38);
     const targetTension = Math.max(0.1, Math.min(0.9, 0.14 + danger * 0.74));
 
     const k = 0.45;

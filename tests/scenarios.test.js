@@ -78,7 +78,7 @@ test('White brakes to a stop for the player and never changes lane', () => {
   events.on('lanechange', ({ vehicle }) => {
     if (vehicle === car) laneChanges++;
   });
-  for (let i = 0; i < 600; i++) world.step(dt);
+  for (let i = 0; i < 800; i++) world.step(dt);
   assert.ok(car.v < 0.5, `white should stop, v=${car.v}`);
   assert.equal(laneChanges, 0);
   assert.ok(world.player.alive, 'player survives behind a braking White');

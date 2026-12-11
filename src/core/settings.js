@@ -36,7 +36,7 @@ export function deepClone(o) {
 export function getPath(obj, path) {
   let cur = obj;
   for (const k of path.split('.')) {
-    if (cur == null) return undefined;
+    if (cur === null || cur === undefined) return undefined;
     cur = cur[k];
   }
   return cur;

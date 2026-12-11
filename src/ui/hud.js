@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const driverColorVar = (id) => (id === 'white' ? 'var(--color-driver-white)' : `var(--color-driver-${id})`);
+const driverColorVar = (id) =>
+  id === 'white' ? 'var(--color-driver-white)' : `var(--color-driver-${id})`;
 
 /** DOM HUD: score, multiplier, lives, timer, hollows, driver legend, dossier / cause-of-death cards (SPEC §17.1). */
 export class Hud {
@@ -68,12 +69,27 @@ export class Hud {
     this.cardTimer = 0;
     events.on('player:death', ({ driverId, cause }) => {
       if (cause === 'timer')
-        this.card('Out of time.', 'The clock is a driver too. Keep moving.', 'var(--color-warning)', 2.5);
+        this.card(
+          'Out of time.',
+          'The clock is a driver too. Keep moving.',
+          'var(--color-warning)',
+          2.5
+        );
       else if (isClassic)
-        this.card('Squashed!', 'Time your hops with the constant-speed lane rhythm.', 'var(--color-brand)', 2.5);
+        this.card(
+          'Squashed!',
+          'Time your hops with the constant-speed lane rhythm.',
+          'var(--color-brand)',
+          2.5
+        );
       else if (driverId) {
         const p = this.profiles[driverId];
-        this.card(`${p.icon} ${p.label} got you.`, this.rules[driverId], driverColorVar(driverId), 3);
+        this.card(
+          `${p.icon} ${p.label} got you.`,
+          this.rules[driverId],
+          driverColorVar(driverId),
+          3
+        );
       }
     });
     events.on('nearmiss', () => {
@@ -98,7 +114,12 @@ export class Hud {
     });
     events.on('hollow', ({ remaining }) => {
       if (remaining > 0)
-        this.card('Hollow filled!', `${remaining} to go — back to the start.`, 'var(--color-hollow-filled)', 1.5);
+        this.card(
+          'Hollow filled!',
+          `${remaining} to go — back to the start.`,
+          'var(--color-hollow-filled)',
+          1.5
+        );
     });
   }
   /** Records a first-time tip; returns true if it had not been seen before. */

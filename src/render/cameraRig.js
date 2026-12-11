@@ -49,7 +49,10 @@ export class CameraRig {
 
   shake(amount) {
     if (!this.shakeEnabled || this.mode === 'classic') return;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    )
       return;
     this.shakeA = Math.min(1, this.shakeA + amount);
     this.shakeT = 0.4;

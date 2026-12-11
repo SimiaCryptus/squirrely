@@ -1,60 +1,86 @@
 # Squirrely
 
-**Cross a living 3D highway where every driver has a personality, an opinion about traffic, and a very different reaction to a squirrel.**
+[![CI](https://github.com/Simiacryptus/squirrely/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/squirrely/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://Simiacryptus.github.io/squirrely/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/squirrely/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Hop across a living 3D highway to fill four tree hollows while outsmarting six color-coded driver personalities powered by IDM + MOBIL traffic simulation.**
 
-Squirrely is an arcade road-crossing game set on a multi-lane 3D highway. Your goal is easy to picture and tricky to pull off: hop across oncoming lanes of traffic, snag acorns and smoke bombs off the asphalt, and reach all four tree hollows on the far side before the clock runs out.
+![Squirrely screenshot](demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png)
 
-Unlike classic road-crossing games where cars glide along on fixed invisible tracks, every vehicle in Squirrely actually responds to the road around it. Drivers speed up, brake for slower cars ahead, change lanes to pass, honk at each other, and even pile into wrecks when someone panics.
+## Play Online
 
-You can play from an overhead angled camera or flip into first-person "1st-Squirrel" view right down at bumper height. Work your way through handcrafted levels—each introducing new driver personalities, wider highways, and harsher weather—and push into an endless highway beyond, or open the Settings panel to build your own custom road.
+- **Play this repo (GitHub Pages):** https://Simiacryptus.github.io/squirrely/
+- **Play in the arcade:** https://games.cognotik.com/games/squirrely/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Traditional road-crossing games are pure rhythm puzzles: wait for an opening, then tap forward on the beat. Squirrely keeps that snappy hop-by-hop feel, then replaces predictable traffic with six distinct driver temperaments—each marked by a paint color so you can read the road at a glance:
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-- **White (Steady)** drives by the book and holds a predictable line.
-- **Purple (Distracted)** barely notices you're there until it's too late.
-- **Yellow (Panicked)** overreacts and swerves erratically when startled.
-- **Green (Road-Rager)** loses patience in traffic jams and charges aggressively.
-- **Blue (Good Samaritan)** tries to swerve out of your way—which can save you or accidentally box you in.
-- **Red (Hunter)** actively locks onto you and tries to run you down.
+```bash
+git clone https://github.com/Simiacryptus/squirrely.git
+cd squirrely
+./setup
+./serve
+```
 
-Every hop spends stamina, so you can't sprint blindly forever. Pause or hold crouch to catch your breath, snack on road acorns to refill energy and build your score multiplier, or carry smoke bombs and drop them on the asphalt to throw up a thick cloud that brings approaching traffic to a halt.
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-## Why it's interesting
+## Fork & Make It Yours
 
-- **Readable drivers instead of fixed patterns.** Once you learn what each paint color means, you stop counting beats and start reading intentions. You can bait a Red hunter into braking late, step aside as a Blue driver swerves around you, or watch impatient Green drivers trigger a chain-reaction pileup that clears a gap across three lanes.
-- **Risk-and-reward stamina, foraging, and near misses.** Dashing leaps two rows at once for clutch escapes, while crouching recovers stamina faster and keeps you low. Venturing into busy lanes for acorns boosts your score multiplier and energy, grazing past fast cars triggers brief slow-motion near-miss combos, and carrying a smoke bomb gives you an emergency reset when you're cornered.
-- **Escalating hazards and road conditions.** Early crossings start calm so you can meet each driver type one by one. Later levels layer in fast motorcycles that weave inside their lane, shoulders and medians, night visibility, rain, rush-hour gridlock, and icy winter roads where nobody stops in time.
-- **A deeply tunable sandbox.** Open the Settings panel to tweak speeds, driver habits, scoring rules, and camera angles, or spin up a Custom Game with your own lane count, speed limits, weather, and mix of drivers.
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-## Who might enjoy this
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/squirrely/`!
 
-- Players who love quick, arcade-style dodgers—whether you grew up on classic road-crossing games or are trying one for the first time.
-- Score chasers who enjoy short, replayable runs with a high skill ceiling, chaining near-miss slow-motion combos and clean crossings.
-- Anyone who gets a kick out of watching realistic traffic jams, swerves, and pileups unfold from a handful of simple driver habits.
-- Tinkerers who like building absurd custom challenges—like a brutally icy, all-Red highway—and sending the link to friends.
+### Easy First Tweaks (5-Minute Experiments)
 
-## Playing a game
+- **Tune driver personalities:** Edit aggression, reaction times, and swerve habits in `src/data/drivers.js` (Red, Yellow, Blue, Green, Purple, White) or their behavior hooks in `src/sim/drivers/`.
+- **Design a new highway level:** Add or edit lane counts, weather, speed limits, and traffic mixes in `src/data/levels.js`, then verify with `./test`.
+- **Change physics & scoring balance:** Adjust stamina, dash distance, and near-miss multipliers in `src/data/tuning.js`.
+- **Remix themes or soundtrack:** Edit `theme.themecad.js` (`npm run solve:theme`) or `audio/soundtrack.tartlet` (`npm run check:audio`).
 
-**Desktop controls:**
+## Project Map
 
-- **Arrow keys** or **WASD** — Hop lane to lane
-- **Space** — Dash two rows forward
-- **Hold Shift** — Crouch to recover stamina faster
-- **T** — Taunt nearby drivers
-- **E** — Drop a smoke bomb
-- **V** — Toggle first-person "1st-Squirrel" view
-- **Esc** — Pause
+```text
+├── index.html          # Main entry page, HUD, and overlays
+├── src/
+│   ├── core/           # Fixed-timestep loop, RNG, math, config validation
+│   ├── data/           # Driver profiles, handcrafted/endless levels, tuning
+│   ├── sim/            # Headless IDM/MOBIL traffic, collision, player, items
+│   ├── render/         # Three.js 3D highway, vehicles, squirrel, camera rig
+│   ├── ui/             # HUD, menus, settings drawer, keyboard/touch input
+│   ├── audio/          # Tartlet adaptive soundtrack & Web Audio SFX
+│   ├── color/          # ThemeCAD OKLab scene palette sync
+│   └── main.js         # Entrypoint wiring simulation, rendering, and UI
+├── styles/             # Main and HUD stylesheets
+├── test/               # Fast unit & simulation determinism tests (./test)
+├── tools/              # Headless batch traffic simulation runner
+├── e2e/                # Playwright browser tests & narrated demo scripts
+├── audio/              # Tartlet soundtrack definition
+├── theme.themecad.js   # ThemeCAD perceptual color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── scripts/build.mjs   # Zero-dependency static build script
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-**Touchscreen controls:**
+## Scripts
 
-- Swipe to hop, double-tap to dash, tap to taunt, long-press to drop smoke, and hold with two fingers to crouch.
+| Command   | Windows / npm   | What it does                                                              |
+| :-------- | :-------------- | :------------------------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies                         |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`                        |
+| `./test`  | `npm test`      | Runs fast simulation & collision tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`                                |
+| `./check` | `npm run check` | Runs format, lint, theme/audio checks, tests, and build                   |
 
-Squirrely plays right in your browser with no installs and no accounts, complete with a live soundtrack that reacts to the action and synced color themes. Your starting level, camera view, seed, and custom road choices stay encoded in the URL, so you can bookmark or share any setup with a single link.
+## Contributing & License
 
-## Have an idea? Make it real on GitHub
+Ideas, bug reports, new driver personalities, custom levels, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
 
-Squirrely is open source on [GitHub](https://github.com/Simiacryptus/squirrely). Whether you spotted a bug, have feedback on a level, want to pitch a wild new driver personality or weather hazard, or feel like forking the project to bring your own twist to life, you're warmly invited to jump in—opening an issue with a rough idea (no coding required!) is just as welcome as a pull request.
+Licensed under the [Apache License 2.0](LICENSE).

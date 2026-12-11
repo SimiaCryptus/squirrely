@@ -43,7 +43,7 @@ class Game {
             const n = Number.parseInt(raw, 10);
             return Number.isFinite(n) ? n >>> 0 : null;
           },
-          serialize: (v) => (v == null ? null : String(v >>> 0)),
+          serialize: (v) => (v === null || v === undefined ? null : String(v >>> 0)),
         },
         view: {
           default: 'top',
@@ -94,9 +94,7 @@ class Game {
     });
     const rawParams = new URLSearchParams(window.location.search);
     const initialUrl = this.urlSettings.read();
-    this.classicMode = Boolean(
-      initialUrl.classic || rawParams.get('mode') === 'classic'
-    );
+    this.classicMode = Boolean(initialUrl.classic || rawParams.get('mode') === 'classic');
     this.autoStart =
       rawParams.get('autostart') === '1' ||
       rawParams.get('autostart') === 'true' ||
@@ -167,11 +165,11 @@ class Game {
       isGameplayActive: () =>
         Boolean(
           this.world &&
-            this.world.status === 'playing' &&
-            !this.paused &&
-            !this.menus.visible &&
-            !this.settingsMenu.visible &&
-            !this._isHelpOpen()
+          this.world.status === 'playing' &&
+          !this.paused &&
+          !this.menus.visible &&
+          !this.settingsMenu.visible &&
+          !this._isHelpOpen()
         ),
     });
     this.loop = createLoop({
@@ -187,12 +185,12 @@ class Game {
     this.best = Number(localStorage.getItem('squirrely.best')) || 0;
     this.classicBest = Number(localStorage.getItem('squirrely.classic.best')) || 0;
     this.baseSeed =
-      this.explicitSeed != null
+      this.explicitSeed !== null && this.explicitSeed !== undefined
         ? this.explicitSeed
         : (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
     this.urlSettings.onNavigate((next) => {
       this.startLevelIndex = clamp(next.level - 1, 0, 98);
-      if (next.seed != null) {
+      if (next.seed !== null && next.seed !== undefined) {
         this.explicitSeed = next.seed;
         this.baseSeed = next.seed;
       }

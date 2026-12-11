@@ -49,7 +49,7 @@ export function createCatalogDisplay({ THREE, group }) {
     taillight.position.set(-0.58 * dir, 0.02, 0.16);
     car.add(body, cab, headlight, taillight);
 
-    const x = -11 + (i * 2.3) % 22;
+    const x = -11 + ((i * 2.3) % 22);
     const z = -5.0 - (laneIdx % 2) * 1.4;
     car.position.set(x, laneYs[laneIdx], z);
     car.userData = {
