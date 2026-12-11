@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Levels, Weather & Custom Roads",
         "subtitle": "Explore Night Shift, Black Ice winter traction, the Pause Driver Dossier, and the Custom Game builder.",
-        "commands": [
-          "?level=9",
-          "?level=12",
-          "Esc Pause",
-          "Settings"
-        ],
+        "commands": ["?level=9", "?level=12", "Esc Pause", "Settings"],
         "theme": "system"
       },
       "id": 1,

@@ -19,11 +19,7 @@
     "eyebrow": "Cognotik Games",
     "title": "Squirrely",
     "subtitle": "3D highway crossing with AI driver personalities, smoke bombs, and 1st-squirrel view.",
-    "badges": [
-      "6 Driver Personalities",
-      "1st-Squirrel & Overhead",
-      "8 ThemeCAD Palettes"
-    ]
+    "badges": ["6 Driver Personalities", "1st-Squirrel & Overhead", "8 ThemeCAD Palettes"]
   },
   "outro": {
     "durationSec": 3.8,

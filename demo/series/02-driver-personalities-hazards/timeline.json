@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Reactive Traffic & Tactics",
         "subtitle": "Read six AI driver personalities, taunt traffic, deploy smoke plumes, and flip to 1st-Squirrel view.",
-        "commands": [
-          "T Taunt",
-          "E Smoke Bomb",
-          "V 1st-Squirrel"
-        ],
+        "commands": ["T Taunt", "E Smoke Bomb", "V 1st-Squirrel"],
         "theme": "system"
       },
       "id": 1,

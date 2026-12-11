@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Crossing the Highway",
         "subtitle": "Hop across living three-D traffic, manage stamina, dash over gaps, and fill tree hollows.",
-        "commands": [
-          "Arrows / WASD",
-          "Shift Crouch",
-          "Space Dash"
-        ],
+        "commands": ["Arrows / WASD", "Shift Crouch", "Space Dash"],
         "theme": "system"
       },
       "id": 1,

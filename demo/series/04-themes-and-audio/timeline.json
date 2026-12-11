@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "Themes & Adaptive Audio",
         "subtitle": "Switch perceptual ThemeCAD palettes across DOM and 3D WebGL, and explore the live Tartlet Synth drawer.",
-        "commands": [
-          "Theme Drawer",
-          "Synth Drawer",
-          "Sound Toggle"
-        ],
+        "commands": ["Theme Drawer", "Synth Drawer", "Sound Toggle"],
         "theme": "system"
       },
       "id": 1,
