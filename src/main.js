@@ -177,6 +177,7 @@ class Game {
       maxSubsteps: TUNING.maxSubsteps,
       step: (dt) => this.step(dt),
       render: (alpha, ft) => this.render(alpha, ft),
+      gl: this.renderer.gl,
     });
     this.world = null;
     this.levelIndex = 0;
@@ -705,4 +706,59 @@ class Game {
   }
 }
 
-new Game();
+const game = new Game();
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------
+let xrSession = null;
+
+function pulseKey(code) {
+  window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
+  setTimeout(() => {
+    window.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }));
+  }, 120);
+}
+
+async function enterSquirrelyXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  if (game.menus && game.menus.visible) {
+    game.start(game.levelIndex || 0, {});
+  }
+  game.renderer.xrActive = true;
+  xrSession = await CognotikXR.start({
+    renderer: game.renderer.gl,
+    scene: game.renderer.scene,
+    camera: game.renderer.camera,
+    contentRoot: game.renderer.worldRoot,
+    tabletopSizeMeters: 0.96,
+    simulator: Boolean(ctx.simulator),
+    onSelect: () => pulseKey('ArrowUp'),
+    hud: {
+      controls: [
+        { id: 'left', label: '◀ Left', onClick: () => pulseKey('ArrowLeft') },
+        { id: 'hop', label: '▲ Hop', onClick: () => pulseKey('ArrowUp') },
+        { id: 'back', label: '▼ Back', onClick: () => pulseKey('ArrowDown') },
+        { id: 'right', label: 'Right ▶', onClick: () => pulseKey('ArrowRight') },
+        { id: 'retry', label: 'Retry', onClick: () => game.start(game.levelIndex || 0, {}) },
+      ],
+    },
+    onSessionEnd: () => {
+      game.renderer.xrActive = false;
+      game.renderer.xrUpdater = null;
+      xrSession = null;
+    },
+  });
+  game.renderer.xrUpdater = (dt) => {
+    if (xrSession) xrSession.update(dt);
+  };
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterSquirrelyXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterSquirrelyXR((ev && ev.detail) || {}).catch((err) => console.warn('[squirrely XR]', err));
+});

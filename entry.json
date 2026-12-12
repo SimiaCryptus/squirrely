@@ -23,5 +23,18 @@
   "section": "games",
   "icon": "SQ",
   "launchLabel": "Open Squirrely",
-  "pitch": "Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging."
+  "pitch": "Hop across a busy 3D highway to fill every tree hollow, grabbing acorns and outsmarting drivers whose personalities range from cautious to road-raging.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

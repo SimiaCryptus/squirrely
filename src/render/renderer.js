@@ -48,12 +48,18 @@ export class Renderer {
     this.sun.shadow.bias = -0.0005;
     this.scene.add(this.hemi, this.sun, this.sun.target);
 
-    this.vehicles = new VehicleView(this.scene, this.palette);
-    this.player = new PlayerView(this.scene, this.palette);
-    this.items = new ItemView(this.scene, this.palette);
+    this.worldRoot = new THREE.Group();
+    this.worldRoot.name = 'squirrely-world';
+    this.scene.add(this.worldRoot);
+
+    this.vehicles = new VehicleView(this.worldRoot, this.palette);
+    this.player = new PlayerView(this.worldRoot, this.palette);
+    this.items = new ItemView(this.worldRoot, this.palette);
     this.roadView = null;
     this.world = null;
     this.time = 0;
+    this.xrActive = false;
+    this.xrUpdater = null;
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -82,7 +88,9 @@ export class Renderer {
         : mods.rain
           ? this.palette.sky.rain
           : this.palette.sky.day;
-    this.scene.background.setHex(sky);
+    if (this.scene.background && typeof this.scene.background.setHex === 'function') {
+      this.scene.background.setHex(sky);
+    }
     this.scene.fog.color.setHex(sky);
     this.scene.fog.density = this.tuning.camera.fog * (mods.rain ? 1.8 : mods.winter ? 1.3 : 1);
     this.hemi.intensity = mods.night ? 0.22 : mods.rain ? 0.55 : mods.winter ? 0.85 : 0.7;
@@ -151,8 +159,8 @@ export class Renderer {
   setWorld(world) {
     this.world = world;
     const mods = world.modifiers;
-    if (this.roadView) this.roadView.dispose(this.scene);
-    this.roadView = new RoadView(this.scene, world.road, this.tuning, mods, this.palette);
+    if (this.roadView) this.roadView.dispose(this.worldRoot);
+    this.roadView = new RoadView(this.worldRoot, world.road, this.tuning, mods, this.palette);
     this.rig.setup(world.road);
     this.setClassicCamera(Boolean(world.classic));
     this.rig.snap(world.player.x, world.player.facing);
@@ -167,7 +175,10 @@ export class Renderer {
 
   render(world, alpha, dt) {
     this.time += dt;
-    this.rig.update(world.player, alpha, dt);
+    if (!this.xrActive) {
+      this.rig.update(world.player, alpha, dt);
+    }
+    if (this.xrUpdater) this.xrUpdater(dt);
     const cx = this.rig.camX,
       lz = this.rig.lookZ;
     this.sun.position.set(cx + 25, 45, lz + 15);

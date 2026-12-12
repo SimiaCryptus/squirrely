@@ -1,5 +1,5 @@
 /** Fixed-timestep accumulator loop with interpolation alpha and spiral-of-death guard. */
-export function createLoop({ dt, maxSubsteps = 6, step, render }) {
+export function createLoop({ dt, maxSubsteps = 6, step, render, gl = null }) {
   let acc = 0,
     last = 0,
     running = false,
@@ -7,7 +7,7 @@ export function createLoop({ dt, maxSubsteps = 6, step, render }) {
     raf = 0,
     dropped = 0;
 
-  function frame(now) {
+  function frame(now = performance.now()) {
     if (!running) return;
     const frameTime = Math.min((now - last) / 1000, 0.25);
     last = now;
@@ -23,7 +23,7 @@ export function createLoop({ dt, maxSubsteps = 6, step, render }) {
       acc = 0;
     }
     render(acc / dt, frameTime);
-    raf = requestAnimationFrame(frame);
+    if (!gl) raf = requestAnimationFrame(frame);
   }
 
   return {
@@ -31,11 +31,13 @@ export function createLoop({ dt, maxSubsteps = 6, step, render }) {
       if (running) return;
       running = true;
       last = performance.now();
-      raf = requestAnimationFrame(frame);
+      if (gl && typeof gl.setAnimationLoop === 'function') gl.setAnimationLoop(frame);
+      else raf = requestAnimationFrame(frame);
     },
     stop() {
       running = false;
-      cancelAnimationFrame(raf);
+      if (gl && typeof gl.setAnimationLoop === 'function') gl.setAnimationLoop(null);
+      else cancelAnimationFrame(raf);
     },
     setTimeScale(s) {
       timeScale = s;
