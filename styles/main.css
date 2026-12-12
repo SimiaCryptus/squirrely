@@ -116,6 +116,37 @@ canvas#game {
   color: var(--color-text-muted);
   margin: 4px 0 4px;
 }
+.difficulty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--color-surface-1);
+  border: 1px solid color-mix(in oklab, var(--color-border) 55%, transparent);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.difficulty-control label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.difficulty-control select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  cursor: pointer;
+}
+.difficulty-control select:hover {
+  border-color: var(--color-brand);
+}
 button:focus-visible,
 summary:focus-visible,
 input:focus-visible,
@@ -333,6 +364,7 @@ kbd {
 @media (pointer: coarse) {
   .overlay button,
   .overlay .mode-toggle button,
+  .difficulty-control select,
   .settings button,
   .help-close {
     min-height: 44px;

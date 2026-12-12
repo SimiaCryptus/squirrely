@@ -4,10 +4,12 @@ export class Menus {
     this.el = document.getElementById('overlay');
     this.h1 = this.el.querySelector('h1');
     this.intro = Array.from(this.el.querySelectorAll('p')).map((p) => p.innerHTML);
+    this.difficultySelect = null;
   }
 
-  show({ title, lines = [], buttons = [], modeToggle = null }) {
+  show({ title, lines = [], buttons = [], modeToggle = null, difficultyControl = null }) {
     this.el.innerHTML = '';
+    this.difficultySelect = null;
     this.h1.textContent = title;
     this.el.appendChild(this.h1);
     if (modeToggle) {
@@ -41,6 +43,24 @@ export class Menus {
         this.el.appendChild(cap);
       }
     }
+    if (difficultyControl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'difficulty-control';
+      const label = document.createElement('label');
+      label.htmlFor = 'difficulty-select';
+      label.textContent = 'Difficulty';
+      const select = document.createElement('select');
+      select.id = 'difficulty-select';
+      select.setAttribute('aria-label', 'Difficulty');
+      difficultyControl.populate(select);
+      select.addEventListener('change', () => {
+        select.blur();
+        difficultyControl.onChange(select.value);
+      });
+      wrap.append(label, select);
+      this.el.appendChild(wrap);
+      this.difficultySelect = select;
+    }
     for (const l of lines) {
       const p = document.createElement('p');
       p.innerHTML = l;
@@ -67,6 +87,12 @@ export class Menus {
     this.el.appendChild(row);
     this.el.classList.remove('hidden');
     if (primaryBtn) primaryBtn.focus({ preventScroll: true });
+  }
+
+  syncDifficulty(id) {
+    if (this.difficultySelect && this.difficultySelect.value !== id) {
+      this.difficultySelect.value = id;
+    }
   }
 
   hide() {

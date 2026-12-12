@@ -22,6 +22,7 @@ export class Hud {
       stamina: $('stamina'),
       staminaFill: $('stamina-fill'),
       classicBadge: $('classic-badge'),
+      difficultyBadge: $('difficulty-badge'),
     };
     this.el.hint.innerHTML =
       '💣 Carrying a smoke bomb — press <kbd>E</kbd> (long‑press on touch) to drop and light it. Traffic stops short of the plume.';
@@ -55,6 +56,16 @@ export class Hud {
 
   setClassicBadge(on) {
     if (this.el.classicBadge) this.el.classicBadge.hidden = !on;
+  }
+
+  setDifficultyBadge(info) {
+    const el = this.el.difficultyBadge;
+    if (!el || !info) return;
+    const isDefault = info.id === 'grade-10';
+    el.hidden = isDefault;
+    el.textContent = info.shortLabel;
+    el.title = `Difficulty: ${info.label}`;
+    el.setAttribute('aria-label', `Difficulty: ${info.label}`);
   }
 
   bind(world, events, label) {

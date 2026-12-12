@@ -20,6 +20,12 @@ import { AudioManager } from './audio/audioManager.js';
 import { themes as THEME_MANIFEST, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { buildScenePalette } from './color/scenePalette.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import {
+  getDifficultyConfig,
+  applyDifficultyToTuning,
+  applyDifficultyToLevel,
+} from './difficultyConfig.js';
 
 const BODIES = Object.keys(BODY_TYPES);
 
@@ -90,6 +96,11 @@ class Game {
           parse: parsers.bool,
           serialize: (v) => (v ? '1' : null),
         },
+        difficulty: {
+          default: DEFAULT_DIFFICULTY,
+          parse: (raw) => normalizeDifficulty(raw),
+          serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+        },
       },
     });
     const rawParams = new URLSearchParams(window.location.search);
@@ -121,6 +132,11 @@ class Game {
     this.renderer = new Renderer(canvas, this.tuning);
     this.hud = new Hud(DRIVERS, DRIVER_RULES, this.tuning);
     this.menus = new Menus();
+    this.difficultyInfo = null;
+    this.difficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
+    this.difficultySync = createDifficultySync({
+      onApply: (info, { source }) => this.onDifficultyChange(info, source),
+    });
     this.themeChips = new Map();
     this.themeSync = createThemeSync({
       gameId: 'squirrely',
@@ -207,6 +223,9 @@ class Game {
         this.settings.set('graphics.firstPerson', fp);
         this.renderer.setFirstPerson(fp);
       }
+      if (next.difficulty && next.difficulty !== this.difficultySync.get()) {
+        this.difficultySync.set(next.difficulty);
+      }
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.world && !this.paused && this.world.status === 'playing')
@@ -221,6 +240,7 @@ class Game {
       game: this,
       audio: this.audio,
       themeSync: this.themeSync,
+      difficultySync: this.difficultySync,
       urlSettings: this.urlSettings,
     };
   }
@@ -303,7 +323,24 @@ class Game {
       rain: Boolean(c.rain),
       winter: Boolean(c.winter),
       rush: Boolean(c.rushHour),
+      difficulty: this.difficultySync ? this.difficultySync.get() : DEFAULT_DIFFICULTY,
     });
+  }
+
+  onDifficultyChange(info, source) {
+    this.difficultyInfo = info;
+    this.difficultyConfig = getDifficultyConfig(info.id);
+    if (this.hud) this.hud.setDifficultyBadge(info);
+    if (this.menus) this.menus.syncDifficulty(info.id);
+    if (source === 'boot' || source === 'url') return;
+    if (this.applySettings() && this.world && this.world.status === 'playing') {
+      this.hud.card(
+        `Difficulty: ${info.label}`,
+        'Traffic speed & density apply on the next crossing.',
+        'var(--color-accent)',
+        2.5
+      );
+    }
   }
 
   _bindHelpModal() {
@@ -453,6 +490,9 @@ class Game {
   applySettings() {
     const tuning = this.settings.build('tuning'),
       profiles = this.settings.build('drivers');
+    applyDifficultyToTuning(tuning, this.difficultyConfig, (path) =>
+      this.settings.isOverridden(path)
+    );
     try {
       validateAll(profiles, [], tuning, BODIES);
     } catch (e) {
@@ -489,7 +529,8 @@ class Game {
       : index < LEVELS.length
         ? LEVELS[index]
         : endlessLevel(index - LEVELS.length + 1);
-    return this.classicMode ? toClassicLevel(base) : base;
+    const shaped = this.classicMode ? toClassicLevel(base) : base;
+    return applyDifficultyToLevel(shaped, this.difficultyConfig);
   }
 
   showTitle() {
@@ -537,6 +578,10 @@ class Game {
           ? 'Locked top-down 2D lanes · constant-speed traffic · safe medians'
           : 'Reactive 3D highway · 6 AI driver personalities · smoke bombs',
         onChange: (classic) => this.setClassicMode(classic),
+      },
+      difficultyControl: {
+        populate: (selectEl) => this.difficultySync.populateSelect(selectEl),
+        onChange: (nextId) => this.difficultySync.set(nextId),
       },
       buttons,
     });
@@ -651,6 +696,10 @@ class Game {
     this.menus.show({
       title: 'Paused',
       lines,
+      difficultyControl: {
+        populate: (selectEl) => this.difficultySync.populateSelect(selectEl),
+        onChange: (nextId) => this.difficultySync.set(nextId),
+      },
       buttons: [
         { label: 'Resume', onClick: () => this.togglePause() },
         { label: 'Settings', onClick: () => this.showSettings(() => this.showPauseMenu()) },
