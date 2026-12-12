@@ -1,6 +1,10 @@
 {
   "id": "squirrely",
   "title": "Squirrely",
+  "tags": [
+    "3D & Voxel",
+    "Arcade & Rhythm"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
