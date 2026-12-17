@@ -3,7 +3,7 @@
   "slug": "01-highway-crossing",
   "title": "Episode 1 — Crossing the Highway & Tree Hollows",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-10T20:09:06.188Z",
+  "generatedAt": "2026-12-17T10:24:22.236Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 53.72,
+    "durationSec": 71.36,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points."
         }
       ],
-      "durationMs": 54035
+      "durationMs": 72897
     }
   ]
 }
