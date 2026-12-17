@@ -3,36 +3,45 @@
   "slug": "03-levels-settings-pause",
   "title": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T05:23:24.302Z",
-  "clockOriginEpochMs": 1797484671948,
+  "generatedAt": "2026-12-17T14:20:41.112Z",
+  "clockOriginEpochMs": 1797517169486,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 332354
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 66280,
+    "rawVideoDurationMs": 65760
   },
   "segments": {
     "introSplash": {
-      "startMs": 14,
-      "endMs": 2533,
-      "durationMs": 2519,
+      "startMs": 2,
+      "endMs": 2508,
+      "durationMs": 2506,
       "label": "Levels, Weather & Custom Roads"
     },
     "gameplay": {
-      "startMs": 2533,
-      "endMs": 332354,
-      "durationMs": 329821,
+      "startMs": 2508,
+      "endMs": 62018,
+      "durationMs": 59510,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 62018,
+      "endMs": 65912,
+      "durationMs": 3894,
+      "label": "Explore Squirrely · Reactive 3D Highway"
+    },
     "sections": [
       {
         "title": "Episode 3: Night & winter levels, pause dossier, settings customizer, and reset",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299901,
-        "durationMs": 300011
+        "endMs": 65913,
+        "durationMs": 69624
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Levels, Weather & Custom Roads",
-      "startMs": 14,
-      "endMs": 2533,
+      "startMs": 2,
+      "endMs": 2508,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 3",
@@ -65,7 +74,428 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2519
+      "durationMs": 2506
+    },
+    {
+      "kind": "click",
+      "label": "start",
+      "startMs": 3931,
+      "endMs": 4698,
+      "point": {
+        "x": 450.9,
+        "y": 817.8,
+        "normX": 0.3132,
+        "normY": 0.8178
+      },
+      "box": {
+        "x": 398.2,
+        "y": 794.3,
+        "width": 105.6,
+        "height": 47,
+        "normX": 0.2765,
+        "normY": 0.7943,
+        "normWidth": 0.0733,
+        "normHeight": 0.047
+      },
+      "target": {
+        "tag": "button",
+        "id": "start",
+        "text": "Start"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3215
+      },
+      "id": 2,
+      "durationMs": 767
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4889,
+      "endMs": 17209,
+      "durationMs": 12320,
+      "data": {
+        "cueIndex": 1,
+        "text": "Later levels layer on atmospheric hazards — and every level, seed, and custom setup syncs right into the URL. Here is Level Nine, Night Shift, where headlights pierce the dark.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "night-shift",
+      "startMs": 17688,
+      "endMs": 18117,
+      "data": {
+        "slug": "night-shift",
+        "narrative": "Level 9 (Night Shift) with vehicle headlights illuminating the dark multi-lane highway.",
+        "imageRelPath": "screenshots/01-night-shift.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 429
+    },
+    {
+      "kind": "click",
+      "label": "start",
+      "startMs": 19583,
+      "endMs": 20278,
+      "point": {
+        "x": 450.9,
+        "y": 817.8,
+        "normX": 0.3132,
+        "normY": 0.8178
+      },
+      "box": {
+        "x": 398.2,
+        "y": 794.3,
+        "width": 105.6,
+        "height": 47,
+        "normX": 0.2765,
+        "normY": 0.7943,
+        "normWidth": 0.0733,
+        "normHeight": 0.047
+      },
+      "target": {
+        "tag": "button",
+        "id": "start",
+        "text": "Start"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18839
+      },
+      "id": 5,
+      "durationMs": 695
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 20530,
+      "endMs": 29410,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 2,
+        "text": "Level Twelve, Black Ice, turns the asphalt into a slick winter highway where braking distances stretch and nobody stops in time.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "screenshot",
+      "label": "black-ice",
+      "startMs": 29896,
+      "endMs": 30337,
+      "data": {
+        "slug": "black-ice",
+        "narrative": "Level 12 (Black Ice) winter highway with reduced braking traction and snowy verges.",
+        "imageRelPath": "screenshots/02-black-ice.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 441
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 30337,
+      "endMs": 38017,
+      "durationMs": 7680,
+      "data": {
+        "cueIndex": 3,
+        "text": "Pressing Escape pauses the simulation and opens the full Driver Dossier, letting you review every personality rule mid-run.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 30337,
+      "endMs": 30826,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 9,
+      "durationMs": 489
+    },
+    {
+      "kind": "screenshot",
+      "label": "pause-dossier",
+      "startMs": 38531,
+      "endMs": 39086,
+      "data": {
+        "slug": "pause-dossier",
+        "narrative": "Pause overlay displaying the complete six-driver behavioral dossier and menu controls.",
+        "imageRelPath": "screenshots/03-pause-dossier.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 555
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 39086,
+      "endMs": 49886,
+      "durationMs": 10800,
+      "data": {
+        "cueIndex": 4,
+        "text": "From Pause or the Title screen, Settings exposes every tuning knob — physics, driver temperaments, and a Custom Game builder with your own lanes, speed limits, and weather.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "Settings",
+      "startMs": 40543,
+      "endMs": 40734,
+      "point": {
+        "x": 706.1,
+        "y": 827.4,
+        "normX": 0.4904,
+        "normY": 0.8274
+      },
+      "box": {
+        "x": 636.7,
+        "y": 805.4,
+        "width": 138.9,
+        "height": 44,
+        "normX": 0.4421,
+        "normY": 0.8054,
+        "normWidth": 0.0965,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39086
+      },
+      "id": 12,
+      "durationMs": 191
+    },
+    {
+      "kind": "click",
+      "label": "Custom game",
+      "startMs": 42352,
+      "endMs": 42563,
+      "point": {
+        "x": 720,
+        "y": 491.4,
+        "normX": 0.5,
+        "normY": 0.4914
+      },
+      "box": {
+        "x": 250,
+        "y": 470.4,
+        "width": 940,
+        "height": 42,
+        "normX": 0.1736,
+        "normY": 0.4704,
+        "normWidth": 0.6528,
+        "normHeight": 0.042
+      },
+      "target": {
+        "tag": "summary",
+        "text": "Custom game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40753
+      },
+      "id": 13,
+      "durationMs": 211
+    },
+    {
+      "kind": "click",
+      "label": "click",
+      "startMs": 44091,
+      "endMs": 44289,
+      "point": {
+        "x": 854,
+        "y": 646.4,
+        "normX": 0.5931,
+        "normY": 0.6464
+      },
+      "box": {
+        "x": 845,
+        "y": 637.4,
+        "width": 18,
+        "height": 18,
+        "normX": 0.5868,
+        "normY": 0.6374,
+        "normWidth": 0.0125,
+        "normHeight": 0.018
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42563
+      },
+      "id": 14,
+      "durationMs": 198
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-custom-game",
+      "startMs": 50379,
+      "endMs": 50801,
+      "data": {
+        "slug": "settings-custom-game",
+        "narrative": "Settings panel with the Custom Game section expanded and Rain modifier enabled.",
+        "imageRelPath": "screenshots/04-settings-custom-game.png",
+        "index": 4
+      },
+      "id": 15,
+      "durationMs": 422
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 50801,
+      "endMs": 59281,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 5,
+        "text": "One click launches your custom highway immediately, and pausing lets you return cleanly to the Title screen whenever you are ready for a fresh run.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "Start custom game",
+      "startMs": 53027,
+      "endMs": 53238,
+      "point": {
+        "x": 583,
+        "y": 938.4,
+        "normX": 0.4048,
+        "normY": 0.9384
+      },
+      "box": {
+        "x": 462.9,
+        "y": 1188.4,
+        "width": 240.1,
+        "height": 44,
+        "normX": 0.3215,
+        "normY": 1.1884,
+        "normWidth": 0.1667,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "text": "Start custom game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 50801
+      },
+      "id": 17,
+      "durationMs": 211
+    },
+    {
+      "kind": "screenshot",
+      "label": "custom-highway-live",
+      "startMs": 59774,
+      "endMs": 60171,
+      "data": {
+        "slug": "custom-highway-live",
+        "narrative": "Custom rainy highway running live with URL-synced custom parameters.",
+        "imageRelPath": "screenshots/05-custom-highway-live.png",
+        "index": 5
+      },
+      "id": 18,
+      "durationMs": 397
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 60171,
+      "endMs": 60456,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 19,
+      "durationMs": 285
+    },
+    {
+      "kind": "click",
+      "label": "Quit to title",
+      "startMs": 61835,
+      "endMs": 61986,
+      "point": {
+        "x": 870.4,
+        "y": 827.4,
+        "normX": 0.6044,
+        "normY": 0.8274
+      },
+      "box": {
+        "x": 787.6,
+        "y": 805.4,
+        "width": 165.5,
+        "height": 44,
+        "normX": 0.5469,
+        "normY": 0.8054,
+        "normWidth": 0.115,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "text": "Quit to title"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 60473
+      },
+      "id": 20,
+      "durationMs": 151
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Squirrely · Reactive 3D Highway",
+      "startMs": 62018,
+      "endMs": 65912,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Squirrely · Reactive 3D Highway",
+        "repoUrl": "https://games.cognotik.com/games/squirrely/",
+        "installCmd": "npx serve games/squirrely",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 21,
+      "durationMs": 3894
     }
   ]
 }
