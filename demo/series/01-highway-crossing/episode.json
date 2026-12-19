@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Title screen introducing the six driver personalities, keyboard controls, and game modes.",
-          "imageRelPath": "screenshots/01-title-screen.png",
+          "imageRelPath": "screenshots/01-title-screen.webp",
           "alt": "Title screen introducing the six driver personalities, keyboard controls, and game modes."
         },
         {
           "kind": "screenshot",
           "text": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators.",
-          "imageRelPath": "screenshots/02-level-one-start.png",
+          "imageRelPath": "screenshots/02-level-one-start.webp",
           "alt": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators."
         },
         {
           "kind": "screenshot",
           "text": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view.",
-          "imageRelPath": "screenshots/03-median-crossing.png",
+          "imageRelPath": "screenshots/03-median-crossing.webp",
           "alt": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view."
         },
         {
           "kind": "screenshot",
           "text": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points.",
-          "imageRelPath": "screenshots/04-hollow-filled.png",
+          "imageRelPath": "screenshots/04-hollow-filled.webp",
           "alt": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points."
         }
       ],

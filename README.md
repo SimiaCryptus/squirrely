@@ -7,7 +7,7 @@
 
 > **Hop across a living 3D highway to fill four tree hollows while outsmarting six color-coded driver personalities powered by IDM + MOBIL traffic simulation.**
 
-![Squirrely screenshot](demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.png)
+![Squirrely screenshot](demo/series/02-driver-personalities-hazards/screenshots/01-red-alert-traffic.webp)
 
 ## Play Online
 

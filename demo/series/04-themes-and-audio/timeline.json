@@ -211,7 +211,7 @@
       "data": {
         "slug": "theme-new-game",
         "narrative": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene.",
-        "imageRelPath": "screenshots/01-theme-new-game.png",
+        "imageRelPath": "screenshots/01-theme-new-game.webp",
         "index": 1
       },
       "id": 7,
@@ -272,7 +272,7 @@
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome.",
-        "imageRelPath": "screenshots/02-theme-synthwave.png",
+        "imageRelPath": "screenshots/02-theme-synthwave.webp",
         "index": 2
       },
       "id": 10,
@@ -319,7 +319,7 @@
       "data": {
         "slug": "theme-jungle-biome",
         "narrative": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
-        "imageRelPath": "screenshots/03-theme-jungle-biome.png",
+        "imageRelPath": "screenshots/03-theme-jungle-biome.webp",
         "index": 3
       },
       "id": 12,
@@ -414,7 +414,7 @@
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors.",
-        "imageRelPath": "screenshots/04-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/04-tartlet-synth-drawer.webp",
         "index": 4
       },
       "id": 16,

@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene.",
-          "imageRelPath": "screenshots/01-theme-new-game.png",
+          "imageRelPath": "screenshots/01-theme-new-game.webp",
           "alt": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene."
         },
         {
           "kind": "screenshot",
           "text": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome.",
-          "imageRelPath": "screenshots/02-theme-synthwave.png",
+          "imageRelPath": "screenshots/02-theme-synthwave.webp",
           "alt": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome."
         },
         {
           "kind": "screenshot",
           "text": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
-          "imageRelPath": "screenshots/03-theme-jungle-biome.png",
+          "imageRelPath": "screenshots/03-theme-jungle-biome.webp",
           "alt": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability."
         },
         {
           "kind": "screenshot",
           "text": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors.",
-          "imageRelPath": "screenshots/04-tartlet-synth-drawer.png",
+          "imageRelPath": "screenshots/04-tartlet-synth-drawer.webp",
           "alt": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors."
         }
       ],

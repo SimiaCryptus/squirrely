@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Level 9 (Night Shift) with vehicle headlights illuminating the dark multi-lane highway.",
-          "imageRelPath": "screenshots/01-night-shift.png",
+          "imageRelPath": "screenshots/01-night-shift.webp",
           "alt": "Level 9 (Night Shift) with vehicle headlights illuminating the dark multi-lane highway."
         },
         {
           "kind": "screenshot",
           "text": "Level 12 (Black Ice) winter highway with reduced braking traction and snowy verges.",
-          "imageRelPath": "screenshots/02-black-ice.png",
+          "imageRelPath": "screenshots/02-black-ice.webp",
           "alt": "Level 12 (Black Ice) winter highway with reduced braking traction and snowy verges."
         },
         {
           "kind": "screenshot",
           "text": "Pause overlay displaying the complete six-driver behavioral dossier and menu controls.",
-          "imageRelPath": "screenshots/03-pause-dossier.png",
+          "imageRelPath": "screenshots/03-pause-dossier.webp",
           "alt": "Pause overlay displaying the complete six-driver behavioral dossier and menu controls."
         },
         {
           "kind": "screenshot",
           "text": "Settings panel with the Custom Game section expanded and Rain modifier enabled.",
-          "imageRelPath": "screenshots/04-settings-custom-game.png",
+          "imageRelPath": "screenshots/04-settings-custom-game.webp",
           "alt": "Settings panel with the Custom Game section expanded and Rain modifier enabled."
         },
         {
           "kind": "screenshot",
           "text": "Custom rainy highway running live with URL-synced custom parameters.",
-          "imageRelPath": "screenshots/05-custom-highway-live.png",
+          "imageRelPath": "screenshots/05-custom-highway-live.webp",
           "alt": "Custom rainy highway running live with URL-synced custom parameters."
         }
       ],

@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway.",
-          "imageRelPath": "screenshots/01-red-alert-traffic.png",
+          "imageRelPath": "screenshots/01-red-alert-traffic.webp",
           "alt": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway."
         },
         {
           "kind": "screenshot",
           "text": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
-          "imageRelPath": "screenshots/02-taunt-and-legend.png",
+          "imageRelPath": "screenshots/02-taunt-and-legend.webp",
           "alt": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated."
         },
         {
           "kind": "screenshot",
           "text": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic.",
-          "imageRelPath": "screenshots/03-smoke-plume-active.png",
+          "imageRelPath": "screenshots/03-smoke-plume-active.webp",
           "alt": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic."
         },
         {
           "kind": "screenshot",
           "text": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic.",
-          "imageRelPath": "screenshots/04-first-squirrel-view.png",
+          "imageRelPath": "screenshots/04-first-squirrel-view.webp",
           "alt": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic."
         }
       ],
