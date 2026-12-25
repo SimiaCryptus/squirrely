@@ -3,8 +3,8 @@
   "slug": "01-highway-crossing",
   "title": "Episode 1 — Crossing the Highway & Tree Hollows",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T14:18:13.718Z",
-  "clockOriginEpochMs": 1797517032513,
+  "generatedAt": "2026-12-25T02:54:45.999Z",
+  "clockOriginEpochMs": 1798167220436,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 53840,
-    "rawVideoDurationMs": 53320
+    "durationMs": 56040,
+    "rawVideoDurationMs": 55520
   },
   "segments": {
     "introSplash": {
-      "startMs": 12,
-      "endMs": 2533,
-      "durationMs": 2521,
+      "startMs": 67,
+      "endMs": 2597,
+      "durationMs": 2530,
       "label": "Crossing the Highway"
     },
     "gameplay": {
-      "startMs": 2533,
-      "endMs": 50127,
-      "durationMs": 47594,
+      "startMs": 2597,
+      "endMs": 52053,
+      "durationMs": 49456,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 50127,
-      "endMs": 54017,
-      "durationMs": 3890,
+      "startMs": 52053,
+      "endMs": 55985,
+      "durationMs": 3932,
       "label": "Explore Squirrely · Reactive 3D Highway"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Core highway crossing, stamina, dash, and tree hollows",
         "status": "passed",
         "startMs": 0,
-        "endMs": 54019,
-        "durationMs": 54128
+        "endMs": 55986,
+        "durationMs": 56084
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Crossing the Highway",
-      "startMs": 12,
-      "endMs": 2533,
+      "startMs": 67,
+      "endMs": 2597,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2521
+      "durationMs": 2530
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3588,
-      "endMs": 11908,
+      "startMs": 3700,
+      "endMs": 12020,
       "durationMs": 8320,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 12401,
-      "endMs": 12537,
+      "startMs": 12512,
+      "endMs": 13005,
       "data": {
         "slug": "title-screen",
         "narrative": "Title screen introducing the six driver personalities, keyboard controls, and game modes.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 136
+      "durationMs": 493
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12537,
-      "endMs": 21897,
+      "startMs": 13005,
+      "endMs": 22365,
       "durationMs": 9360,
       "data": {
         "cueIndex": 2,
@@ -120,21 +120,21 @@
     {
       "kind": "click",
       "label": "start",
-      "startMs": 13355,
-      "endMs": 14135,
+      "startMs": 13820,
+      "endMs": 14496,
       "point": {
         "x": 450.9,
-        "y": 817.8,
+        "y": 807.3,
         "normX": 0.3132,
-        "normY": 0.8178
+        "normY": 0.8073
       },
       "box": {
         "x": 398.2,
-        "y": 794.3,
+        "y": 783.8,
         "width": 105.6,
         "height": 47,
         "normX": 0.2765,
-        "normY": 0.7943,
+        "normY": 0.7838,
         "normWidth": 0.0733,
         "normHeight": 0.047
       },
@@ -145,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12556
+        "glideStartMs": 13023
       },
       "id": 5,
-      "durationMs": 780
+      "durationMs": 676
     },
     {
       "kind": "screenshot",
       "label": "level-one-start",
-      "startMs": 22390,
-      "endMs": 22777,
+      "startMs": 22856,
+      "endMs": 23762,
       "data": {
         "slug": "level-one-start",
         "narrative": "Level 1 (Quiet Road) active on the 3D highway with steady White traffic and HUD indicators.",
@@ -162,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 387
+      "durationMs": 906
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22777,
-      "endMs": 31737,
+      "startMs": 23762,
+      "endMs": 32722,
       "durationMs": 8960,
       "data": {
         "cueIndex": 3,
@@ -181,8 +181,8 @@
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 22807,
-      "endMs": 23096,
+      "startMs": 23794,
+      "endMs": 24083,
       "data": {
         "key": "ArrowUp"
       },
@@ -192,30 +192,30 @@
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 23133,
-      "endMs": 23419,
+      "startMs": 24259,
+      "endMs": 24544,
       "data": {
         "key": "ArrowUp"
       },
       "id": 9,
-      "durationMs": 286
+      "durationMs": 285
     },
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 23453,
-      "endMs": 23733,
+      "startMs": 24656,
+      "endMs": 24951,
       "data": {
         "key": "ArrowUp"
       },
       "id": 10,
-      "durationMs": 280
+      "durationMs": 295
     },
     {
       "kind": "screenshot",
       "label": "median-crossing",
-      "startMs": 32215,
-      "endMs": 32591,
+      "startMs": 33209,
+      "endMs": 34003,
       "data": {
         "slug": "median-crossing",
         "narrative": "Mid-highway crossing on the median with stamina bar, timer, and oncoming traffic in view.",
@@ -223,13 +223,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 376
+      "durationMs": 794
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32591,
-      "endMs": 41231,
+      "startMs": 34003,
+      "endMs": 42643,
       "durationMs": 8640,
       "data": {
         "cueIndex": 4,
@@ -242,8 +242,8 @@
     {
       "kind": "key",
       "label": "ArrowLeft",
-      "startMs": 32667,
-      "endMs": 32890,
+      "startMs": 34084,
+      "endMs": 34307,
       "data": {
         "key": "ArrowLeft"
       },
@@ -253,30 +253,30 @@
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 35080,
-      "endMs": 35331,
+      "startMs": 36143,
+      "endMs": 36389,
       "data": {
         "key": "ArrowUp"
       },
       "id": 14,
-      "durationMs": 251
+      "durationMs": 246
     },
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 35468,
-      "endMs": 35732,
+      "startMs": 36550,
+      "endMs": 36791,
       "data": {
         "key": "ArrowUp"
       },
       "id": 15,
-      "durationMs": 264
+      "durationMs": 241
     },
     {
       "kind": "screenshot",
       "label": "hollow-filled",
-      "startMs": 41724,
-      "endMs": 42040,
+      "startMs": 43137,
+      "endMs": 43964,
       "data": {
         "slug": "hollow-filled",
         "narrative": "First tree hollow filled, lighting up the bottom-center hollow tracker and awarding crossing points.",
@@ -284,13 +284,13 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 316
+      "durationMs": 827
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42040,
-      "endMs": 49640,
+      "startMs": 43964,
+      "endMs": 51564,
       "durationMs": 7600,
       "data": {
         "cueIndex": 5,
@@ -303,8 +303,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Squirrely · Reactive 3D Highway",
-      "startMs": 50127,
-      "endMs": 54017,
+      "startMs": 52053,
+      "endMs": 55985,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -332,7 +332,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3890
+      "durationMs": 3932
     }
   ]
 }

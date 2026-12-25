@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T14:22:04.706Z",
+  "generatedAt": "2026-12-25T02:58:46.771Z",
   "episodes": [
     {
       "slug": "01-highway-crossing",
       "title": "Episode 1 — Crossing the Highway & Tree Hollows",
-      "duration": "53.8s",
-      "durationSec": 53.84,
+      "duration": "56.0s",
+      "durationSec": 56.04,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-driver-personalities-hazards",
       "title": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View",
-      "duration": "61.1s",
-      "durationSec": 61.12,
+      "duration": "64.7s",
+      "durationSec": 64.68,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-levels-settings-pause",
       "title": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway",
-      "duration": "66.3s",
-      "durationSec": 66.28,
+      "duration": "66.1s",
+      "durationSec": 66.08,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-themes-and-audio",
       "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
-      "duration": "69.5s",
-      "durationSec": 69.52,
+      "duration": "71.5s",
+      "durationSec": 71.52,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,

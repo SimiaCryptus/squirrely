@@ -3,8 +3,8 @@
   "slug": "02-driver-personalities-hazards",
   "title": "Episode 2 — Driver Personalities, Smoke Bombs & 1st-Squirrel View",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T14:19:25.715Z",
-  "clockOriginEpochMs": 1797517093853,
+  "generatedAt": "2026-12-25T02:56:05.219Z",
+  "clockOriginEpochMs": 1798167286182,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 61120,
-    "rawVideoDurationMs": 60600
+    "durationMs": 64680,
+    "rawVideoDurationMs": 62640
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2513,
-      "durationMs": 2510,
+      "startMs": 2,
+      "endMs": 2544,
+      "durationMs": 2542,
       "label": "Reactive Traffic & Tactics"
     },
     "gameplay": {
-      "startMs": 2513,
-      "endMs": 59678,
-      "durationMs": 57165,
+      "startMs": 2544,
+      "endMs": 64658,
+      "durationMs": 62114,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 59678,
-      "endMs": 63622,
-      "durationMs": 3944,
+      "startMs": 64658,
+      "endMs": 68550,
+      "durationMs": 3892,
       "label": "Explore Squirrely · Reactive 3D Highway"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Reactive traffic personalities, taunt, smoke plume, and 1st-Squirrel camera",
         "status": "passed",
         "startMs": 0,
-        "endMs": 63623,
-        "durationMs": 63704
+        "endMs": 68553,
+        "durationMs": 68655
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Reactive Traffic & Tactics",
-      "startMs": 3,
-      "endMs": 2513,
+      "startMs": 2,
+      "endMs": 2544,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,26 +73,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2510
+      "durationMs": 2542
     },
     {
       "kind": "click",
       "label": "start",
-      "startMs": 3900,
-      "endMs": 4696,
+      "startMs": 6727,
+      "endMs": 7501,
       "point": {
         "x": 450.9,
-        "y": 817.8,
+        "y": 807.3,
         "normX": 0.3132,
-        "normY": 0.8178
+        "normY": 0.8073
       },
       "box": {
         "x": 398.2,
-        "y": 794.3,
+        "y": 783.8,
         "width": 105.6,
         "height": 47,
         "normX": 0.2765,
-        "normY": 0.7943,
+        "normY": 0.7838,
         "normWidth": 0.0733,
         "normHeight": 0.047
       },
@@ -103,16 +103,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3148
+        "glideStartMs": 6015
       },
       "id": 2,
-      "durationMs": 796
+      "durationMs": 774
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4912,
-      "endMs": 16752,
+      "startMs": 7740,
+      "endMs": 19580,
       "durationMs": 11840,
       "data": {
         "cueIndex": 1,
@@ -125,8 +125,8 @@
     {
       "kind": "screenshot",
       "label": "red-alert-traffic",
-      "startMs": 17235,
-      "endMs": 17647,
+      "startMs": 20054,
+      "endMs": 21001,
       "data": {
         "slug": "red-alert-traffic",
         "narrative": "Level 6 (Red Alert) with all six driver personalities active on a multi-lane highway.",
@@ -134,13 +134,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 412
+      "durationMs": 947
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 17647,
-      "endMs": 29007,
+      "startMs": 21001,
+      "endMs": 32361,
       "durationMs": 11360,
       "data": {
         "cueIndex": 2,
@@ -153,30 +153,30 @@
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 23737,
-      "endMs": 24025,
+      "startMs": 21047,
+      "endMs": 21343,
       "data": {
         "key": "ArrowUp"
       },
       "id": 6,
-      "durationMs": 288
+      "durationMs": 296
     },
     {
       "kind": "key",
       "label": "KeyT",
-      "startMs": 24115,
-      "endMs": 24746,
+      "startMs": 21447,
+      "endMs": 22075,
       "data": {
         "key": "KeyT"
       },
       "id": 7,
-      "durationMs": 631
+      "durationMs": 628
     },
     {
       "kind": "screenshot",
       "label": "taunt-and-legend",
-      "startMs": 29488,
-      "endMs": 29898,
+      "startMs": 32850,
+      "endMs": 33815,
       "data": {
         "slug": "taunt-and-legend",
         "narrative": "Active squirrel in traffic after taunting nearby drivers, with score and bottom-right driver legend illuminated.",
@@ -184,13 +184,13 @@
         "index": 2
       },
       "id": 8,
-      "durationMs": 410
+      "durationMs": 965
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 29898,
-      "endMs": 39658,
+      "startMs": 33815,
+      "endMs": 43575,
       "durationMs": 9760,
       "data": {
         "cueIndex": 3,
@@ -203,19 +203,19 @@
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 30331,
-      "endMs": 31252,
+      "startMs": 34262,
+      "endMs": 35189,
       "data": {
         "key": "KeyE"
       },
       "id": 10,
-      "durationMs": 921
+      "durationMs": 927
     },
     {
       "kind": "screenshot",
       "label": "smoke-plume-active",
-      "startMs": 40153,
-      "endMs": 40550,
+      "startMs": 44066,
+      "endMs": 44945,
       "data": {
         "slug": "smoke-plume-active",
         "narrative": "Smoke bomb deployed on the asphalt, throwing up a dense plume that stops approaching traffic.",
@@ -223,13 +223,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 397
+      "durationMs": 879
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 40550,
-      "endMs": 49590,
+      "startMs": 44945,
+      "endMs": 53985,
       "durationMs": 9040,
       "data": {
         "cueIndex": 4,
@@ -242,19 +242,19 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 40551,
-      "endMs": 41560,
+      "startMs": 44945,
+      "endMs": 45883,
       "data": {
         "key": "KeyV"
       },
       "id": 13,
-      "durationMs": 1009
+      "durationMs": 938
     },
     {
       "kind": "screenshot",
       "label": "first-squirrel-view",
-      "startMs": 50070,
-      "endMs": 50375,
+      "startMs": 54464,
+      "endMs": 55336,
       "data": {
         "slug": "first-squirrel-view",
         "narrative": "1st-Squirrel camera perspective down at bumper height facing oncoming highway traffic.",
@@ -262,24 +262,24 @@
         "index": 4
       },
       "id": 14,
-      "durationMs": 305
+      "durationMs": 872
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 50375,
-      "endMs": 50703,
+      "startMs": 55336,
+      "endMs": 55679,
       "data": {
         "key": "KeyV"
       },
       "id": 15,
-      "durationMs": 328
+      "durationMs": 343
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 50715,
-      "endMs": 59195,
+      "startMs": 55696,
+      "endMs": 64176,
       "durationMs": 8480,
       "data": {
         "cueIndex": 5,
@@ -292,8 +292,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Squirrely · Reactive 3D Highway",
-      "startMs": 59678,
-      "endMs": 63622,
+      "startMs": 64658,
+      "endMs": 68550,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -321,7 +321,7 @@
         }
       },
       "id": 17,
-      "durationMs": 3944
+      "durationMs": 3892
     }
   ]
 }

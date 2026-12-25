@@ -3,8 +3,8 @@
   "slug": "04-themes-and-audio",
   "title": "Episode 4 — Perceptual Themes & Adaptive Soundtrack",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T14:22:01.792Z",
-  "clockOriginEpochMs": 1797517241224,
+  "generatedAt": "2026-12-25T02:58:46.213Z",
+  "clockOriginEpochMs": 1798167443602,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 69520,
-    "rawVideoDurationMs": 69000
+    "durationMs": 71520,
+    "rawVideoDurationMs": 71000
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2506,
-      "durationMs": 2504,
+      "startMs": 19,
+      "endMs": 2508,
+      "durationMs": 2489,
       "label": "Themes & Adaptive Audio"
     },
     "gameplay": {
-      "startMs": 2506,
-      "endMs": 65172,
-      "durationMs": 62666,
+      "startMs": 2508,
+      "endMs": 67161,
+      "durationMs": 64653,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 65172,
-      "endMs": 69060,
-      "durationMs": 3888,
+      "startMs": 67161,
+      "endMs": 71064,
+      "durationMs": 3903,
       "label": "Explore Squirrely · Reactive 3D Highway"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: ThemeCAD live 3D/HUD themes and Tartlet Synth drawer audio",
         "status": "passed",
         "startMs": 0,
-        "endMs": 69061,
-        "durationMs": 69129
+        "endMs": 71065,
+        "durationMs": 71127
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Adaptive Audio",
-      "startMs": 2,
-      "endMs": 2506,
+      "startMs": 19,
+      "endMs": 2508,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -73,26 +73,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2504
+      "durationMs": 2489
     },
     {
       "kind": "click",
       "label": "start",
-      "startMs": 3838,
-      "endMs": 4604,
+      "startMs": 3814,
+      "endMs": 4491,
       "point": {
         "x": 450.9,
-        "y": 817.8,
+        "y": 807.3,
         "normX": 0.3132,
-        "normY": 0.8178
+        "normY": 0.8073
       },
       "box": {
         "x": 398.2,
-        "y": 794.3,
+        "y": 783.8,
         "width": 105.6,
         "height": 47,
         "normX": 0.2765,
-        "normY": 0.7943,
+        "normY": 0.7838,
         "normWidth": 0.0733,
         "normHeight": 0.047
       },
@@ -103,16 +103,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3125
+        "glideStartMs": 3117
       },
       "id": 2,
-      "durationMs": 766
+      "durationMs": 677
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4802,
-      "endMs": 13522,
+      "startMs": 4867,
+      "endMs": 13587,
       "durationMs": 8720,
       "data": {
         "cueIndex": 1,
@@ -125,8 +125,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13989,
-      "endMs": 25509,
+      "startMs": 14054,
+      "endMs": 25574,
       "durationMs": 11520,
       "data": {
         "cueIndex": 2,
@@ -139,8 +139,8 @@
     {
       "kind": "click",
       "label": "btn-theme-drawer",
-      "startMs": 15407,
-      "endMs": 15545,
+      "startMs": 15642,
+      "endMs": 15847,
       "point": {
         "x": 223.1,
         "y": 968,
@@ -165,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14007
+        "glideStartMs": 14082
       },
       "id": 5,
-      "durationMs": 138
+      "durationMs": 205
     },
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 17043,
-      "endMs": 17209,
+      "startMs": 17461,
+      "endMs": 17662,
       "point": {
         "x": 272.5,
         "y": 802.5,
@@ -198,16 +198,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15577
+        "glideStartMs": 15872
       },
       "id": 6,
-      "durationMs": 166
+      "durationMs": 201
     },
     {
       "kind": "screenshot",
       "label": "theme-new-game",
-      "startMs": 25997,
-      "endMs": 26504,
+      "startMs": 26066,
+      "endMs": 27186,
       "data": {
         "slug": "theme-new-game",
         "narrative": "Theme drawer open with the New Game light theme updating both HUD tokens and the 3D highway scene.",
@@ -215,13 +215,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 507
+      "durationMs": 1120
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26504,
-      "endMs": 37864,
+      "startMs": 27186,
+      "endMs": 38546,
       "durationMs": 11360,
       "data": {
         "cueIndex": 3,
@@ -234,8 +234,8 @@
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 29556,
-      "endMs": 29734,
+      "startMs": 29570,
+      "endMs": 29901,
       "point": {
         "x": 272.5,
         "y": 839.5,
@@ -259,16 +259,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26539
+        "glideStartMs": 27221
       },
       "id": 9,
-      "durationMs": 178
+      "durationMs": 331
     },
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 38341,
-      "endMs": 38751,
+      "startMs": 39030,
+      "endMs": 39875,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave theme transforming the 3D sky, road markings, verges, and UI chrome.",
@@ -276,13 +276,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 410
+      "durationMs": 845
     },
     {
       "kind": "click",
       "label": "Jungle Biome",
-      "startMs": 40302,
-      "endMs": 40518,
+      "startMs": 41450,
+      "endMs": 41591,
       "point": {
         "x": 272.5,
         "y": 876.5,
@@ -306,16 +306,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38789
+        "glideStartMs": 39898
       },
       "id": 11,
-      "durationMs": 216
+      "durationMs": 141
     },
     {
       "kind": "screenshot",
       "label": "theme-jungle-biome",
-      "startMs": 41021,
-      "endMs": 41463,
+      "startMs": 42084,
+      "endMs": 42953,
       "data": {
         "slug": "theme-jungle-biome",
         "narrative": "Jungle Biome theme showcasing emerald verges and high-contrast driver readability.",
@@ -323,13 +323,13 @@
         "index": 3
       },
       "id": 12,
-      "durationMs": 442
+      "durationMs": 869
     },
     {
       "kind": "click",
       "label": "Main Menu",
-      "startMs": 42961,
-      "endMs": 43145,
+      "startMs": 44533,
+      "endMs": 44685,
       "point": {
         "x": 109.5,
         "y": 802.5,
@@ -353,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41502
+        "glideStartMs": 42991
       },
       "id": 13,
-      "durationMs": 184
+      "durationMs": 152
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 43158,
-      "endMs": 54358,
+      "startMs": 44701,
+      "endMs": 55901,
       "durationMs": 11200,
       "data": {
         "cueIndex": 4,
@@ -375,8 +375,8 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 44644,
-      "endMs": 44821,
+      "startMs": 46350,
+      "endMs": 46500,
       "point": {
         "x": 148.9,
         "y": 968,
@@ -401,16 +401,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43158
+        "glideStartMs": 44701
       },
       "id": 15,
-      "durationMs": 177
+      "durationMs": 150
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 54849,
-      "endMs": 55333,
+      "startMs": 56378,
+      "endMs": 57307,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer open with the live procedural score loaded and zero diagnostics errors.",
@@ -418,13 +418,13 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 484
+      "durationMs": 929
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 55333,
-      "endMs": 64693,
+      "startMs": 57307,
+      "endMs": 66667,
       "durationMs": 9360,
       "data": {
         "cueIndex": 5,
@@ -437,8 +437,8 @@
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 56841,
-      "endMs": 57043,
+      "startMs": 58953,
+      "endMs": 59107,
       "point": {
         "x": 62.8,
         "y": 968,
@@ -463,16 +463,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55333
+        "glideStartMs": 57307
       },
       "id": 18,
-      "durationMs": 202
+      "durationMs": 154
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 58658,
-      "endMs": 58852,
+      "startMs": 60798,
+      "endMs": 60996,
       "point": {
         "x": 63.5,
         "y": 968,
@@ -497,16 +497,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57064
+        "glideStartMs": 59123
       },
       "id": 19,
-      "durationMs": 194
+      "durationMs": 198
     },
     {
       "kind": "splash_outro",
       "label": "Explore Squirrely · Reactive 3D Highway",
-      "startMs": 65172,
-      "endMs": 69060,
+      "startMs": 67161,
+      "endMs": 71064,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -534,7 +534,7 @@
         }
       },
       "id": 20,
-      "durationMs": 3888
+      "durationMs": 3903
     }
   ]
 }

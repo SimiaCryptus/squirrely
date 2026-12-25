@@ -3,8 +3,8 @@
   "slug": "03-levels-settings-pause",
   "title": "Episode 3 — Weather Hazards, Pause Dossier & Custom Highway",
   "projectName": "Squirrely",
-  "generatedAt": "2026-12-17T14:20:41.112Z",
-  "clockOriginEpochMs": 1797517169486,
+  "generatedAt": "2026-12-25T02:57:23.499Z",
+  "clockOriginEpochMs": 1798167365354,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66280,
-    "rawVideoDurationMs": 65760
+    "durationMs": 66080,
+    "rawVideoDurationMs": 65560
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2508,
-      "durationMs": 2506,
+      "endMs": 2506,
+      "durationMs": 2504,
       "label": "Levels, Weather & Custom Roads"
     },
     "gameplay": {
-      "startMs": 2508,
-      "endMs": 62018,
-      "durationMs": 59510,
+      "startMs": 2506,
+      "endMs": 67898,
+      "durationMs": 65392,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62018,
-      "endMs": 65912,
-      "durationMs": 3894,
+      "startMs": 67898,
+      "endMs": 71795,
+      "durationMs": 3897,
       "label": "Explore Squirrely · Reactive 3D Highway"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Night & winter levels, pause dossier, settings customizer, and reset",
         "status": "passed",
         "startMs": 0,
-        "endMs": 65913,
-        "durationMs": 69624
+        "endMs": 71796,
+        "durationMs": 71882
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Levels, Weather & Custom Roads",
       "startMs": 2,
-      "endMs": 2508,
+      "endMs": 2506,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 3",
@@ -74,26 +74,26 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2506
+      "durationMs": 2504
     },
     {
       "kind": "click",
       "label": "start",
-      "startMs": 3931,
-      "endMs": 4698,
+      "startMs": 6980,
+      "endMs": 7748,
       "point": {
         "x": 450.9,
-        "y": 817.8,
+        "y": 807.3,
         "normX": 0.3132,
-        "normY": 0.8178
+        "normY": 0.8073
       },
       "box": {
         "x": 398.2,
-        "y": 794.3,
+        "y": 783.8,
         "width": 105.6,
         "height": 47,
         "normX": 0.2765,
-        "normY": 0.7943,
+        "normY": 0.7838,
         "normWidth": 0.0733,
         "normHeight": 0.047
       },
@@ -104,16 +104,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3215
+        "glideStartMs": 6300
       },
       "id": 2,
-      "durationMs": 767
+      "durationMs": 768
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4889,
-      "endMs": 17209,
+      "startMs": 7946,
+      "endMs": 20266,
       "durationMs": 12320,
       "data": {
         "cueIndex": 1,
@@ -126,8 +126,8 @@
     {
       "kind": "screenshot",
       "label": "night-shift",
-      "startMs": 17688,
-      "endMs": 18117,
+      "startMs": 20763,
+      "endMs": 21981,
       "data": {
         "slug": "night-shift",
         "narrative": "Level 9 (Night Shift) with vehicle headlights illuminating the dark multi-lane highway.",
@@ -135,26 +135,26 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 429
+      "durationMs": 1218
     },
     {
       "kind": "click",
       "label": "start",
-      "startMs": 19583,
-      "endMs": 20278,
+      "startMs": 23600,
+      "endMs": 24285,
       "point": {
         "x": 450.9,
-        "y": 817.8,
+        "y": 807.3,
         "normX": 0.3132,
-        "normY": 0.8178
+        "normY": 0.8073
       },
       "box": {
         "x": 398.2,
-        "y": 794.3,
+        "y": 783.8,
         "width": 105.6,
         "height": 47,
         "normX": 0.2765,
-        "normY": 0.7943,
+        "normY": 0.7838,
         "normWidth": 0.0733,
         "normHeight": 0.047
       },
@@ -165,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18839
+        "glideStartMs": 22919
       },
       "id": 5,
-      "durationMs": 695
+      "durationMs": 685
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 20530,
-      "endMs": 29410,
+      "startMs": 24502,
+      "endMs": 33382,
       "durationMs": 8880,
       "data": {
         "cueIndex": 2,
@@ -187,8 +187,8 @@
     {
       "kind": "screenshot",
       "label": "black-ice",
-      "startMs": 29896,
-      "endMs": 30337,
+      "startMs": 33857,
+      "endMs": 34701,
       "data": {
         "slug": "black-ice",
         "narrative": "Level 12 (Black Ice) winter highway with reduced braking traction and snowy verges.",
@@ -196,13 +196,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 441
+      "durationMs": 844
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 30337,
-      "endMs": 38017,
+      "startMs": 34701,
+      "endMs": 42381,
       "durationMs": 7680,
       "data": {
         "cueIndex": 3,
@@ -215,19 +215,19 @@
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 30337,
-      "endMs": 30826,
+      "startMs": 34701,
+      "endMs": 35185,
       "data": {
         "key": "Escape"
       },
       "id": 9,
-      "durationMs": 489
+      "durationMs": 484
     },
     {
       "kind": "screenshot",
       "label": "pause-dossier",
-      "startMs": 38531,
-      "endMs": 39086,
+      "startMs": 42878,
+      "endMs": 43790,
       "data": {
         "slug": "pause-dossier",
         "narrative": "Pause overlay displaying the complete six-driver behavioral dossier and menu controls.",
@@ -235,13 +235,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 555
+      "durationMs": 912
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 39086,
-      "endMs": 49886,
+      "startMs": 43790,
+      "endMs": 54590,
       "durationMs": 10800,
       "data": {
         "cueIndex": 4,
@@ -254,21 +254,21 @@
     {
       "kind": "click",
       "label": "Settings",
-      "startMs": 40543,
-      "endMs": 40734,
+      "startMs": 45355,
+      "endMs": 45622,
       "point": {
         "x": 706.1,
-        "y": 827.4,
+        "y": 816.9,
         "normX": 0.4904,
-        "normY": 0.8274
+        "normY": 0.8169
       },
       "box": {
         "x": 636.7,
-        "y": 805.4,
+        "y": 794.9,
         "width": 138.9,
         "height": 44,
         "normX": 0.4421,
-        "normY": 0.8054,
+        "normY": 0.7949,
         "normWidth": 0.0965,
         "normHeight": 0.044
       },
@@ -278,29 +278,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39086
+        "glideStartMs": 43790
       },
       "id": 12,
-      "durationMs": 191
+      "durationMs": 267
     },
     {
       "kind": "click",
       "label": "Custom game",
-      "startMs": 42352,
-      "endMs": 42563,
+      "startMs": 47271,
+      "endMs": 47471,
       "point": {
         "x": 720,
-        "y": 491.4,
+        "y": 470.4,
         "normX": 0.5,
-        "normY": 0.4914
+        "normY": 0.4704
       },
       "box": {
         "x": 250,
-        "y": 470.4,
+        "y": 449.4,
         "width": 940,
         "height": 42,
         "normX": 0.1736,
-        "normY": 0.4704,
+        "normY": 0.4494,
         "normWidth": 0.6528,
         "normHeight": 0.042
       },
@@ -310,29 +310,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40753
+        "glideStartMs": 45638
       },
       "id": 13,
-      "durationMs": 211
+      "durationMs": 200
     },
     {
       "kind": "click",
       "label": "click",
-      "startMs": 44091,
-      "endMs": 44289,
+      "startMs": 49185,
+      "endMs": 49394,
       "point": {
         "x": 854,
-        "y": 646.4,
+        "y": 625.4,
         "normX": 0.5931,
-        "normY": 0.6464
+        "normY": 0.6254
       },
       "box": {
         "x": 845,
-        "y": 637.4,
+        "y": 616.4,
         "width": 18,
         "height": 18,
         "normX": 0.5868,
-        "normY": 0.6374,
+        "normY": 0.6164,
         "normWidth": 0.0125,
         "normHeight": 0.018
       },
@@ -341,16 +341,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42563
+        "glideStartMs": 47471
       },
       "id": 14,
-      "durationMs": 198
+      "durationMs": 209
     },
     {
       "kind": "screenshot",
       "label": "settings-custom-game",
-      "startMs": 50379,
-      "endMs": 50801,
+      "startMs": 55074,
+      "endMs": 55936,
       "data": {
         "slug": "settings-custom-game",
         "narrative": "Settings panel with the Custom Game section expanded and Rain modifier enabled.",
@@ -358,13 +358,13 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 422
+      "durationMs": 862
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 50801,
-      "endMs": 59281,
+      "startMs": 55936,
+      "endMs": 64416,
       "durationMs": 8480,
       "data": {
         "cueIndex": 5,
@@ -377,8 +377,8 @@
     {
       "kind": "click",
       "label": "Start custom game",
-      "startMs": 53027,
-      "endMs": 53238,
+      "startMs": 57483,
+      "endMs": 57763,
       "point": {
         "x": 583,
         "y": 938.4,
@@ -387,11 +387,11 @@
       },
       "box": {
         "x": 462.9,
-        "y": 1188.4,
+        "y": 1167.4,
         "width": 240.1,
         "height": 44,
         "normX": 0.3215,
-        "normY": 1.1884,
+        "normY": 1.1674,
         "normWidth": 0.1667,
         "normHeight": 0.044
       },
@@ -401,16 +401,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 50801
+        "glideStartMs": 55936
       },
       "id": 17,
-      "durationMs": 211
+      "durationMs": 280
     },
     {
       "kind": "screenshot",
       "label": "custom-highway-live",
-      "startMs": 59774,
-      "endMs": 60171,
+      "startMs": 64916,
+      "endMs": 65761,
       "data": {
         "slug": "custom-highway-live",
         "narrative": "Custom rainy highway running live with URL-synced custom parameters.",
@@ -418,37 +418,37 @@
         "index": 5
       },
       "id": 18,
-      "durationMs": 397
+      "durationMs": 845
     },
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 60171,
-      "endMs": 60456,
+      "startMs": 65761,
+      "endMs": 66044,
       "data": {
         "key": "Escape"
       },
       "id": 19,
-      "durationMs": 285
+      "durationMs": 283
     },
     {
       "kind": "click",
       "label": "Quit to title",
-      "startMs": 61835,
-      "endMs": 61986,
+      "startMs": 67632,
+      "endMs": 67861,
       "point": {
         "x": 870.4,
-        "y": 827.4,
+        "y": 816.9,
         "normX": 0.6044,
-        "normY": 0.8274
+        "normY": 0.8169
       },
       "box": {
         "x": 787.6,
-        "y": 805.4,
+        "y": 794.9,
         "width": 165.5,
         "height": 44,
         "normX": 0.5469,
-        "normY": 0.8054,
+        "normY": 0.7949,
         "normWidth": 0.115,
         "normHeight": 0.044
       },
@@ -458,16 +458,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 60473
+        "glideStartMs": 66061
       },
       "id": 20,
-      "durationMs": 151
+      "durationMs": 229
     },
     {
       "kind": "splash_outro",
       "label": "Explore Squirrely · Reactive 3D Highway",
-      "startMs": 62018,
-      "endMs": 65912,
+      "startMs": 67898,
+      "endMs": 71795,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -495,7 +495,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3894
+      "durationMs": 3897
     }
   ]
 }
