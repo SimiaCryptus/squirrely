@@ -243,6 +243,108 @@ class Game {
       difficultySync: this.difficultySync,
       urlSettings: this.urlSettings,
     };
+
+    // Standardized read-only playtest observation adapter (visible state only; no cheating)
+    const self = this;
+    window.__cognotikPlaytest = Object.freeze({
+      version: 1,
+      gameId: 'squirrely',
+      getConfig() {
+        const cfg = self.difficultyConfig || getDifficultyConfig(DEFAULT_DIFFICULTY);
+        const diffId = cfg.id || DEFAULT_DIFFICULTY;
+        const params = new URLSearchParams();
+        if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+        if (self.classicMode) params.set('classic', '1');
+        if (self.levelIndex > 0) params.set('level', String(self.levelIndex + 1));
+        const seedParam = new URLSearchParams(window.location.search).get('seed');
+        if (seedParam) params.set('seed', seedParam);
+        const qs = params.toString();
+        return {
+          difficultyId: diffId,
+          levelOrMode: self.classicMode
+            ? `classic-L${self.levelIndex + 1}`
+            : `L${self.levelIndex + 1}`,
+          seed: seedParam || String(self.baseSeed),
+          params: {
+            speedScale: cfg.speedScale,
+            densityScale: cfg.densityScale,
+            timeScale: cfg.timeScale,
+            lives: cfg.lives,
+            graceScale: cfg.graceScale,
+            staminaDrainScale: cfg.staminaDrainScale,
+          },
+          shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+        };
+      },
+      getPhase() {
+        const w = self.world;
+        if (w?.status === 'complete') return 'won';
+        if (w?.status === 'gameover') return 'lost';
+        if (self.paused) return 'paused';
+        if (!w || self.menus.visible) return 'title';
+        return 'playing';
+      },
+      getMetrics() {
+        const w = self.world;
+        const totalRows = w?.road?.rows?.length ?? 1;
+        const hollowsTotal = w?.hollows?.length ?? 5;
+        const rowFrac = w ? w.player.row / Math.max(1, totalRows - 1) : 0;
+        const progress = w
+          ? Math.min(1, (w.hollowsFilled + rowFrac) / Math.max(1, hollowsTotal))
+          : 0;
+        return {
+          score: w?.scoring?.score ?? 0,
+          elapsedMs: Math.round((w?.time ?? 0) * 1000),
+          lives: w?.lives ?? 0,
+          moves: w?.player?.furthestRow ?? 0,
+          progress: Math.max(0, Math.min(1, progress)),
+          mistakes: w?.stats?.deaths ?? 0,
+          custom: {
+            row: w?.player?.row ?? 0,
+            totalRows,
+            hollowsFilled: w?.hollowsFilled ?? 0,
+            nearMisses: w?.stats?.nearMisses ?? 0,
+            stamina: Number((w?.player?.stamina ?? 1).toFixed(2)),
+          },
+        };
+      },
+      getVisibleState() {
+        const w = self.world;
+        if (!w) {
+          return { player: null, rows: [], vehicles: [], hollows: [] };
+        }
+        const px = w.player.x;
+        return {
+          player: {
+            row: w.player.row,
+            x: Number(w.player.x.toFixed(2)),
+            z: Number(w.player.z.toFixed(2)),
+            state: w.player.state,
+            stamina: Number(w.player.stamina.toFixed(2)),
+            alive: w.player.alive,
+            cooldown: Number(w.player.cooldown.toFixed(3)),
+          },
+          rows: w.road.rows.map((r, i) => ({
+            index: i,
+            type: r.type,
+            zCenter: Number(r.zCenter.toFixed(2)),
+            dir: r.dir ?? 0,
+            speedLimit: r.speedLimit ?? 0,
+          })),
+          vehicles: w.vehicles
+            .filter((v) => Math.abs(v.x - px) < 40)
+            .map((v) => ({
+              row: v.row,
+              x: Number(v.x.toFixed(2)),
+              v: Number(v.v.toFixed(2)),
+              dir: v.dir,
+              length: v.length,
+              state: v.state,
+            })),
+          hollows: w.hollows.map((h) => ({ x: h.x, filled: h.filled })),
+        };
+      },
+    });
   }
 
   _bindThemeControls() {
